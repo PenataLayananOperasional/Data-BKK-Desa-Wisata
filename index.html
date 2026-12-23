@@ -1,0 +1,781 @@
+<!-- DigitalNetCare@copyright -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D9488">
+  <meta name="description" content="Sistem Monitoring dan Evaluasi Pelaksanaan BKK Sarpras Desa Wisata Tahun Anggaran 2022–2026.">
+  <title>Sistem Monitoring dan Evaluasi BKK Sarpras Desa Wisata - DigitalNetCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230D9488'/%3E%3Cstop offset='100%25' stop-color='%23115E59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 42V28l16-10 16 10v14H16zm10 0V32h12v10' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ===== BLOK: DNC_SVG_SPRITE ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-brand" viewBox="0 0 24 24">
+      <path d="M3 10.5L12 4l9 6.5"/>
+      <path d="M5 10v9h14v-9"/>
+      <path d="M9.5 19v-5h5v5"/>
+    </symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z"/>
+      <circle cx="12" cy="10" r="2.3"/>
+    </symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24">
+      <path d="M12 3l9 5-9 5-9-5 9-5z"/>
+      <path d="M3 13l9 5 9-5"/>
+      <path d="M3 17l9 5 9-5"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M9 6h11"/>
+      <path d="M9 12h11"/>
+      <path d="M9 18h11"/>
+      <circle cx="4.5" cy="6" r="1"/>
+      <circle cx="4.5" cy="12" r="1"/>
+      <circle cx="4.5" cy="18" r="1"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="3.5"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a3.5 3.5 0 0 1 0 6.75"/>
+    </symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24">
+      <circle cx="5" cy="12" r="1.5"/>
+      <circle cx="12" cy="12" r="1.5"/>
+      <circle cx="19" cy="12" r="1.5"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24">
+      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19.5c-6.2 0-10-7.5-10-7.5a19.8 19.8 0 0 1 5.06-5.94"/>
+      <path d="M9.9 4.24A10.4 10.4 0 0 1 12 4.5c6.2 0 10 7.5 10 7.5a19.9 19.9 0 0 1-2.16 3.19"/>
+      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+      <path d="M3 3l18 18"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="11" width="16" height="10" rx="2"/>
+      <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <path d="M16 17l5-5-5-5"/>
+      <path d="M21 12H9"/>
+    </symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5"/>
+      <path d="M11 18l-6-6 6-6"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M20 20l-3.8-3.8"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14"/>
+      <path d="M5 12h14"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18"/>
+      <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      <path d="M10 11v6"/>
+      <path d="M14 11v6"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+      <path d="M21 3v5h-5"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <path d="M17 8l-5-5-5 5"/>
+      <path d="M12 3v12"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <path d="M7 10l5 5 5-5"/>
+      <path d="M12 15V3"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M18 6L6 18"/>
+      <path d="M6 6l12 12"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M20 6L9 17l-5-5"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <path d="M12 9v4"/>
+      <path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2"/>
+      <path d="M16 12h2"/>
+      <path d="M2 10h20"/>
+    </symbol>
+    <symbol id="icon-trending" viewBox="0 0 24 24">
+      <path d="M23 6l-9.5 9.5-5-5L1 18"/>
+      <path d="M17 6h6v6"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 16v-4"/>
+      <path d="M12 8h.01"/>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== BLOK: DNC_LOGIN ===== -->
+  <div id="dnc-login-page" class="dnc-login-page dnc-disembunyikan">
+    <header class="dnc-login-strip">
+      <div class="dnc-login-strip-inner">
+        <div class="dnc-login-brand">
+          <div class="dnc-login-brand-icon">
+            <svg class="dnc-icon dnc-icon-lg"><use href="#icon-brand"></use></svg>
+          </div>
+          <div>
+            <div class="dnc-login-brand-title">Sistem Monitoring dan Evaluasi BKK Sarpras Desa Wisata</div>
+            <div class="dnc-login-brand-sub">Portal Administrasi &amp; Evaluasi Tahun Anggaran 2022–2026</div>
+          </div>
+        </div>
+        <button type="button" id="btn-kembali-dashboard" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+          <svg class="dnc-icon dnc-icon-sm"><use href="#icon-arrow-left"></use></svg>
+          <span>Kembali ke Dashboard</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="dnc-login-container">
+      <div class="dnc-login-card">
+        <div class="dnc-login-card-head">
+          <h1>Login Admin</h1>
+          <p>Masuk untuk mengelola data desa wisata, alokasi pagu tahunan, rincian aktivitas sarpras, impor Excel, dan pengguna Admin.</p>
+        </div>
+
+        <ul class="dnc-login-poin">
+          <li>
+            <svg class="dnc-icon dnc-icon-sm"><use href="#icon-shield"></use></svg>
+            <span>Dashboard publik tetap terbuka tanpa login.</span>
+          </li>
+          <li>
+            <svg class="dnc-icon dnc-icon-sm"><use href="#icon-check"></use></svg>
+            <span>Autentikasi Admin terverifikasi untuk tambah, ubah, dan hapus data.</span>
+          </li>
+          <li>
+            <svg class="dnc-icon dnc-icon-sm"><use href="#icon-layers"></use></svg>
+            <span>Perhitungan pagu, realisasi, dan serapan diperbarui otomatis.</span>
+          </li>
+        </ul>
+
+        <div id="dnc-preview-login-slot"></div>
+        <div id="dnc-login-error" class="dnc-login-error dnc-disembunyikan" role="alert"></div>
+
+        <form id="form-login-admin" novalidate>
+          <div class="dnc-grup-input dnc-mb-md">
+            <label for="login-email" class="dnc-label">Email<span class="dnc-wajib">*</span></label>
+            <input type="email" id="login-email" name="email" class="dnc-input" placeholder="Masukkan email Admin" autocomplete="email" required>
+          </div>
+
+          <div class="dnc-grup-input dnc-mb-md">
+            <label for="login-password" class="dnc-label">Password<span class="dnc-wajib">*</span></label>
+            <div class="dnc-wadah-input-password">
+              <input type="password" id="login-password" name="password" class="dnc-input" placeholder="Masukkan password" autocomplete="current-password" required>
+              <button type="button" id="btn-toggle-password" class="dnc-tombol-intip" aria-label="Tampilkan password">
+                <svg class="dnc-icon"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="dnc-tombol dnc-tombol-primer dnc-tombol-blok">
+            Masuk
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+  </div>
+
+  <!-- ===== BLOK: DNC_APP_SHELL ===== -->
+  <div id="dnc-app-shell" class="dnc-shell">
+
+    <!-- Bilah Atas HP (<768px) -->
+    <header class="dnc-bilah-atas-hp">
+      <div class="dnc-hp-brand">
+        <div class="dnc-hp-logo">
+          <svg class="dnc-icon dnc-icon-sm"><use href="#icon-brand"></use></svg>
+        </div>
+        <span class="dnc-hp-judul">BKK Desa Wisata</span>
+      </div>
+      <div class="dnc-hp-kanan">
+        <div id="dnc-preview-hp-slot"></div>
+        <span id="dnc-hp-user" class="dnc-hp-user">Publik</span>
+        <button type="button" id="btn-hp-login" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil">Login</button>
+        <button type="button" id="btn-hp-keluar" class="dnc-tombol dnc-tombol-bahaya-lunak dnc-tombol-kecil dnc-disembunyikan">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Floating Rounded Sidebar Desktop (>=768px) -->
+    <aside class="dnc-sidebar" aria-label="Navigasi Utama">
+      <div class="dnc-sidebar-brand">
+        <div class="dnc-sidebar-logo">
+          <svg class="dnc-icon"><use href="#icon-brand"></use></svg>
+        </div>
+        <div>
+          <div class="dnc-sidebar-title">BKK Desa Wisata</div>
+          <div class="dnc-sidebar-subtitle">Monitoring &amp; Evaluasi</div>
+        </div>
+      </div>
+
+      <div class="dnc-nav-section-label">Menu Utama</div>
+      <nav class="dnc-nav-list" id="dnc-nav-desktop">
+        <button type="button" class="dnc-nav-item aktif" data-menu="DNC-M1">
+          <svg class="dnc-icon"><use href="#icon-dashboard"></use></svg>
+          <span class="dnc-nav-label">Dashboard Evaluasi BKK</span>
+        </button>
+        <button type="button" class="dnc-nav-item" data-menu="DNC-M2">
+          <svg class="dnc-icon"><use href="#icon-map-pin"></use></svg>
+          <span class="dnc-nav-label">Data Desa Wisata</span>
+        </button>
+        <button type="button" class="dnc-nav-item" data-menu="DNC-M3">
+          <svg class="dnc-icon"><use href="#icon-layers"></use></svg>
+          <span class="dnc-nav-label">Alokasi Pagu Tahunan</span>
+        </button>
+        <button type="button" class="dnc-nav-item" data-menu="DNC-M4">
+          <svg class="dnc-icon"><use href="#icon-list"></use></svg>
+          <span class="dnc-nav-label">Rincian Aktivitas Sarpras</span>
+        </button>
+        <button type="button" class="dnc-nav-item dnc-khusus-admin dnc-disembunyikan" data-menu="DNC-M5">
+          <svg class="dnc-icon"><use href="#icon-users"></use></svg>
+          <span class="dnc-nav-label">Manajemen Pengguna Admin</span>
+        </button>
+      </nav>
+
+      <div class="dnc-sidebar-footer">
+        <div class="dnc-akun-box">
+          <div class="dnc-akun-avatar" id="dnc-sidebar-avatar">P</div>
+          <div class="dnc-akun-info">
+            <div class="dnc-akun-nama" id="dnc-sidebar-nama">Pengunjung Publik</div>
+            <div class="dnc-akun-peran" id="dnc-sidebar-peran">Akses Baca</div>
+          </div>
+        </div>
+        <button type="button" id="btn-sidebar-login" class="dnc-tombol dnc-tombol-primer dnc-tombol-blok">
+          <svg class="dnc-icon dnc-icon-sm"><use href="#icon-lock"></use></svg>
+          <span>Login Admin</span>
+        </button>
+        <button type="button" id="btn-sidebar-keluar" class="dnc-tombol dnc-tombol-bahaya-lunak dnc-tombol-blok dnc-disembunyikan">
+          <svg class="dnc-icon dnc-icon-sm"><use href="#icon-logout"></use></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <main class="dnc-area-konten">
+      <div class="dnc-konten-inner">
+
+        <header class="dnc-topbar-desktop">
+          <div class="dnc-topbar-kiri">
+            <h1 id="dnc-topbar-judul" class="dnc-topbar-judul">Dashboard Evaluasi BKK</h1>
+            <p id="dnc-topbar-sub" class="dnc-topbar-sub">Ringkasan kinerja pagu, realisasi, dan evaluasi BKK Sarpras Desa Wisata (2022–2026)</p>
+          </div>
+          <div class="dnc-topbar-kanan">
+            <div id="dnc-preview-topbar-slot"></div>
+            <span id="dnc-mode-badge" class="dnc-badge dnc-badge-netral">Akses Publik</span>
+            <button type="button" id="btn-topbar-login" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+              <svg class="dnc-icon dnc-icon-sm"><use href="#icon-lock"></use></svg>
+              <span>Login Admin</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- SECTION DNC-M1: Dashboard Evaluasi BKK -->
+        <section id="section-DNC-M1" class="dnc-section aktif" aria-label="Dashboard Evaluasi BKK">
+          <div class="dnc-filter-bar">
+            <div class="dnc-filter-grup">
+              <label for="dash-filter-tahun" class="dnc-label">Tahun Anggaran</label>
+              <select id="dash-filter-tahun" class="dnc-select">
+                <option value="">Semua Tahun</option>
+              </select>
+            </div>
+            <div class="dnc-filter-grup">
+              <label for="dash-filter-kapanewon" class="dnc-label">Kapanewon</label>
+              <select id="dash-filter-kapanewon" class="dnc-select">
+                <option value="">Semua Kapanewon</option>
+              </select>
+            </div>
+            <div class="dnc-filter-aksi">
+              <button type="button" id="btn-dash-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset Filter</button>
+              <button type="button" id="btn-dash-reload" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-refresh"></use></svg>
+                <span>Muat Ulang</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="dnc-dash-kpi" class="dnc-grid-kpi"></div>
+
+          <div class="dnc-grid-grafik">
+            <article class="dnc-kartu">
+              <div class="dnc-kartu-header">
+                <div>
+                  <h2 class="dnc-kartu-judul">Pagu Anggaran vs Realisasi</h2>
+                  <p class="dnc-kartu-sub">Perbandingan per Tahun Anggaran berdasarkan filter aktif</p>
+                </div>
+              </div>
+              <div class="dnc-kartu-body">
+                <div class="dnc-wadah-grafik">
+                  <canvas id="chart-pagu-realisasi"></canvas>
+                </div>
+              </div>
+            </article>
+
+            <article class="dnc-kartu">
+              <div class="dnc-kartu-header">
+                <div>
+                  <h2 class="dnc-kartu-judul">Distribusi Status Penyelesaian</h2>
+                  <p class="dnc-kartu-sub">Komposisi status desa wisata penerima BKK</p>
+                </div>
+              </div>
+              <div class="dnc-kartu-body">
+                <div class="dnc-wadah-grafik-donut">
+                  <canvas id="chart-status-penyelesaian"></canvas>
+                </div>
+                <div id="dnc-legenda-donut" class="dnc-legenda-donut"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="dnc-kartu">
+            <div class="dnc-kartu-header">
+              <div>
+                <h2 class="dnc-kartu-judul">Ringkasan &amp; Peringatan Evaluasi</h2>
+                <p class="dnc-kartu-sub">Daftar desa wisata yang memerlukan pemantauan, realisasi belum tercatat, atau tindak lanjut evaluasi</p>
+              </div>
+              <div class="dnc-tab-filter" id="dnc-dash-tab-peringatan">
+                <button type="button" class="dnc-tab-pil aktif" data-tab="belum_selesai">Belum Selesai</button>
+                <button type="button" class="dnc-tab-pil" data-tab="belum_ditentukan">Belum Ditentukan</button>
+                <button type="button" class="dnc-tab-pil" data-tab="realisasi_kosong">Realisasi Belum Tercatat</button>
+                <button type="button" class="dnc-tab-pil" data-tab="tindak_lanjut">Catatan Evaluasi</button>
+              </div>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel dnc-tabel-ringkas" id="tabel-dash-peringatan">
+                <thead id="thead-dash-peringatan"></thead>
+                <tbody id="tbody-dash-peringatan"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION DNC-M2: Data Desa Wisata -->
+        <section id="section-DNC-M2" class="dnc-section" aria-label="Data Desa Wisata">
+          <div class="dnc-header-halaman">
+            <div>
+              <h2 class="dnc-judul-halaman">Data Desa Wisata</h2>
+              <p class="dnc-subjudul-halaman">Direktori kalurahan penerima BKK Desa Wisata beserta status dan akumulasi anggaran</p>
+            </div>
+            <div class="dnc-header-aksi">
+              <button type="button" id="btn-m2-reload" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-refresh"></use></svg>
+                <span>Muat Ulang</span>
+              </button>
+              <button type="button" id="btn-m2-tambah" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-plus"></use></svg>
+                <span>Tambah Desa Wisata</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="dnc-kartu">
+            <div class="dnc-toolbar">
+              <div class="dnc-toolbar-kiri">
+                <div class="dnc-pencarian">
+                  <span class="dnc-pencarian-ikon">
+                    <svg class="dnc-icon dnc-icon-sm"><use href="#icon-search"></use></svg>
+                  </span>
+                  <input type="text" id="m2-cari" class="dnc-input" placeholder="Cari kalurahan atau kapanewon...">
+                </div>
+                <select id="m2-filter-kapanewon" class="dnc-select" style="max-width:170px">
+                  <option value="">Semua Kapanewon</option>
+                </select>
+                <select id="m2-filter-jenis" class="dnc-select" style="max-width:160px">
+                  <option value="">Semua Jenis BKK</option>
+                  <option value="DESA WISATA">DESA WISATA</option>
+                </select>
+                <select id="m2-filter-tahun" class="dnc-select" style="max-width:140px">
+                  <option value="">Semua Tahun</option>
+                </select>
+                <select id="m2-filter-status" class="dnc-select" style="max-width:175px">
+                  <option value="">Semua Status</option>
+                  <option value="Selesai">Selesai</option>
+                  <option value="Belum selesai">Belum selesai</option>
+                  <option value="Belum Ditentukan">Belum Ditentukan</option>
+                </select>
+              </div>
+              <div class="dnc-toolbar-kanan">
+                <button type="button" id="btn-m2-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
+              </div>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel" id="tabel-m2">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kalurahan</th>
+                    <th>Kapanewon</th>
+                    <th>Jenis BKK</th>
+                    <th>Tahun</th>
+                    <th class="dnc-teks-kanan">Total Pagu</th>
+                    <th class="dnc-teks-kanan">Total Realisasi</th>
+                    <th>Serapan</th>
+                    <th>Status</th>
+                    <th class="dnc-teks-kanan">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-m2"></tbody>
+              </table>
+            </div>
+            <div id="paginasi-m2" class="dnc-paginasi"></div>
+          </article>
+        </section>
+
+        <!-- SECTION DNC-M3: Alokasi Pagu Tahunan -->
+        <section id="section-DNC-M3" class="dnc-section" aria-label="Alokasi Pagu Tahunan">
+          <div class="dnc-header-halaman">
+            <div>
+              <h2 class="dnc-judul-halaman">Alokasi Pagu Tahunan</h2>
+              <p class="dnc-subjudul-halaman">Rekapitulasi paket anggaran per kombinasi desa wisata dan tahun anggaran</p>
+            </div>
+            <div class="dnc-header-aksi">
+              <button type="button" id="btn-m3-reload" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-refresh"></use></svg>
+                <span>Muat Ulang</span>
+              </button>
+              <button type="button" id="btn-m3-tambah" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-plus"></use></svg>
+                <span>Tambah Alokasi</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="dnc-kartu">
+            <div class="dnc-toolbar">
+              <div class="dnc-toolbar-kiri">
+                <div class="dnc-pencarian">
+                  <span class="dnc-pencarian-ikon">
+                    <svg class="dnc-icon dnc-icon-sm"><use href="#icon-search"></use></svg>
+                  </span>
+                  <input type="text" id="m3-cari" class="dnc-input" placeholder="Cari kode alokasi atau kalurahan...">
+                </div>
+                <select id="m3-filter-tahun" class="dnc-select" style="max-width:140px">
+                  <option value="">Semua Tahun</option>
+                </select>
+                <select id="m3-filter-kapanewon" class="dnc-select" style="max-width:170px">
+                  <option value="">Semua Kapanewon</option>
+                </select>
+                <select id="m3-filter-kalurahan" class="dnc-select" style="max-width:170px">
+                  <option value="">Semua Kalurahan</option>
+                </select>
+                <select id="m3-filter-skema" class="dnc-select" style="max-width:155px">
+                  <option value="">Semua Skema</option>
+                  <option value="Per Paket">Per Paket</option>
+                  <option value="Per Aktivitas">Per Aktivitas</option>
+                </select>
+              </div>
+              <div class="dnc-toolbar-kanan">
+                <button type="button" id="btn-m3-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
+              </div>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel" id="tabel-m3">
+                <thead>
+                  <tr>
+                    <th>Kode Alokasi</th>
+                    <th>Kalurahan</th>
+                    <th>Tahun</th>
+                    <th>Skema Pagu</th>
+                    <th class="dnc-teks-kanan">Pagu Paket</th>
+                    <th class="dnc-teks-kanan">Tahap 1</th>
+                    <th class="dnc-teks-kanan">Tahap 2</th>
+                    <th class="dnc-teks-kanan">Total Realisasi</th>
+                    <th>Serapan</th>
+                    <th class="dnc-teks-kanan dnc-khusus-admin dnc-disembunyikan">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-m3"></tbody>
+              </table>
+            </div>
+            <div id="paginasi-m3" class="dnc-paginasi"></div>
+          </article>
+        </section>
+
+        <!-- SECTION DNC-M4: Rincian Aktivitas Sarpras -->
+        <section id="section-DNC-M4" class="dnc-section" aria-label="Rincian Aktivitas Sarpras">
+          <div class="dnc-header-halaman">
+            <div>
+              <h2 class="dnc-judul-halaman">Rincian Aktivitas Sarpras</h2>
+              <p class="dnc-subjudul-halaman">Daftar kegiatan pembangunan dan pengadaan sarpras, impor Excel evaluasi, dan ekspor laporan</p>
+            </div>
+            <div class="dnc-header-aksi">
+              <button type="button" id="btn-m4-impor" class="dnc-tombol dnc-tombol-aksen dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-upload"></use></svg>
+                <span>Impor Excel</span>
+              </button>
+              <button type="button" id="btn-m4-ekspor-csv" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-download"></use></svg>
+                <span>Ekspor .csv</span>
+              </button>
+              <button type="button" id="btn-m4-ekspor-xlsx" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-download"></use></svg>
+                <span>Ekspor .xlsx</span>
+              </button>
+              <button type="button" id="btn-m4-reload" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-refresh"></use></svg>
+                <span>Muat Ulang</span>
+              </button>
+              <button type="button" id="btn-m4-tambah" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-plus"></use></svg>
+                <span>Tambah Aktivitas</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="dnc-m4-form-inline" class="dnc-panel-form-inline dnc-khusus-admin dnc-disembunyikan"></div>
+
+          <article class="dnc-kartu">
+            <div class="dnc-toolbar">
+              <div class="dnc-toolbar-kiri">
+                <div class="dnc-pencarian">
+                  <span class="dnc-pencarian-ikon">
+                    <svg class="dnc-icon dnc-icon-sm"><use href="#icon-search"></use></svg>
+                  </span>
+                  <input type="text" id="m4-cari" class="dnc-input" placeholder="Cari nama aktivitas atau catatan...">
+                </div>
+                <select id="m4-filter-kalurahan" class="dnc-select" style="max-width:165px">
+                  <option value="">Semua Kalurahan</option>
+                </select>
+                <select id="m4-filter-kapanewon" class="dnc-select" style="max-width:165px">
+                  <option value="">Semua Kapanewon</option>
+                </select>
+                <select id="m4-filter-tahun" class="dnc-select" style="max-width:135px">
+                  <option value="">Semua Tahun</option>
+                </select>
+                <select id="m4-filter-tinjauan" class="dnc-select" style="max-width:190px">
+                  <option value="">Semua Status Tinjauan</option>
+                  <option value="Lengkap">Lengkap</option>
+                  <option value="Realisasi Belum Tercatat">Realisasi Belum Tercatat</option>
+                  <option value="Perlu Verifikasi">Perlu Verifikasi</option>
+                </select>
+                <select id="m4-filter-catatan" class="dnc-select" style="max-width:170px">
+                  <option value="">Semua Catatan</option>
+                  <option value="ada">Ada Catatan Lapangan</option>
+                  <option value="kosong">Tanpa Catatan</option>
+                </select>
+              </div>
+              <div class="dnc-toolbar-kanan">
+                <button type="button" id="btn-m4-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
+              </div>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel" id="tabel-m4">
+                <thead>
+                  <tr>
+                    <th>Kalurahan</th>
+                    <th>Tahun</th>
+                    <th>Nama Aktivitas</th>
+                    <th class="dnc-teks-kanan">Pagu Aktivitas</th>
+                    <th class="dnc-teks-kanan">Tahap 1</th>
+                    <th class="dnc-teks-kanan">Tahap 2</th>
+                    <th class="dnc-teks-kanan">Total Realisasi</th>
+                    <th>Status Tinjauan</th>
+                    <th class="dnc-teks-kanan dnc-khusus-admin dnc-disembunyikan">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-m4"></tbody>
+              </table>
+            </div>
+            <div id="paginasi-m4" class="dnc-paginasi"></div>
+          </article>
+        </section>
+
+        <!-- SECTION DNC-M5: Manajemen Pengguna Admin (Khusus Admin) -->
+        <section id="section-DNC-M5" class="dnc-section" aria-label="Manajemen Pengguna Admin">
+          <div class="dnc-header-halaman">
+            <div>
+              <h2 class="dnc-judul-halaman">Manajemen Pengguna Admin</h2>
+              <p class="dnc-subjudul-halaman">Kelola profil Admin yang tertaut ke UID Firebase Authentication</p>
+            </div>
+            <div class="dnc-header-aksi">
+              <button type="button" id="btn-m5-reload" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-refresh"></use></svg>
+                <span>Muat Ulang</span>
+              </button>
+              <button type="button" id="btn-m5-tambah" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil">
+                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-plus"></use></svg>
+                <span>Tambah Profil Admin</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="dnc-kartu">
+            <div class="dnc-toolbar">
+              <div class="dnc-toolbar-kiri">
+                <div class="dnc-pencarian">
+                  <span class="dnc-pencarian-ikon">
+                    <svg class="dnc-icon dnc-icon-sm"><use href="#icon-search"></use></svg>
+                  </span>
+                  <input type="text" id="m5-cari" class="dnc-input" placeholder="Cari nama lengkap atau email...">
+                </div>
+                <select id="m5-filter-aktif" class="dnc-select" style="max-width:165px">
+                  <option value="">Semua Status</option>
+                  <option value="true">Aktif</option>
+                  <option value="false">Nonaktif</option>
+                </select>
+              </div>
+              <div class="dnc-toolbar-kanan">
+                <button type="button" id="btn-m5-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
+              </div>
+            </div>
+            <div class="dnc-pembungkus-tabel">
+              <table class="dnc-tabel" id="tabel-m5">
+                <thead>
+                  <tr>
+                    <th>UID / ID</th>
+                    <th>Nama Lengkap</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Dibuat</th>
+                    <th class="dnc-teks-kanan">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-m5"></tbody>
+              </table>
+            </div>
+            <div id="paginasi-m5" class="dnc-paginasi"></div>
+          </article>
+        </section>
+
+        <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar Melayang HP (<768px) -->
+    <nav class="dnc-tabbar-hp" id="dnc-tabbar-hp" aria-label="Navigasi Bawah">
+      <button type="button" class="dnc-tab-item aktif" data-menu="DNC-M1">
+        <svg class="dnc-icon dnc-icon-sm"><use href="#icon-dashboard"></use></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="dnc-tab-item" data-menu="DNC-M2">
+        <svg class="dnc-icon dnc-icon-sm"><use href="#icon-map-pin"></use></svg>
+        <span>Desa</span>
+      </button>
+      <button type="button" class="dnc-tab-item" data-menu="DNC-M3">
+        <svg class="dnc-icon dnc-icon-sm"><use href="#icon-layers"></use></svg>
+        <span>Alokasi</span>
+      </button>
+      <button type="button" class="dnc-tab-item" data-menu="DNC-M4">
+        <svg class="dnc-icon dnc-icon-sm"><use href="#icon-list"></use></svg>
+        <span>Aktivitas</span>
+      </button>
+      <button type="button" class="dnc-tab-item" id="btn-hp-lainnya">
+        <svg class="dnc-icon dnc-icon-sm"><use href="#icon-more"></use></svg>
+        <span>Lainnya</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== BLOK: DNC_MODALS_TOAST ===== -->
+  <!-- Modal Dinamis Universal untuk Tambah / Ubah Data -->
+  <div id="dnc-modal-form" class="dnc-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dnc-modal-judul">
+    <div id="dnc-modal-dialog" class="dnc-modal">
+      <div class="dnc-modal-header">
+        <h3 id="dnc-modal-judul" class="dnc-modal-judul">Formulir Data</h3>
+        <button type="button" id="btn-modal-tutup" class="dnc-modal-tutup" aria-label="Tutup modal">
+          <svg class="dnc-icon"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <form id="dnc-form-dinamis" class="dnc-modal-form-wrap" novalidate>
+        <div id="dnc-modal-fields" class="dnc-modal-body"></div>
+        <div class="dnc-modal-footer">
+          <button type="button" id="btn-modal-batal" class="dnc-tombol dnc-tombol-sekunder">Batal</button>
+          <button type="submit" id="btn-modal-simpan" class="dnc-tombol dnc-tombol-primer">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail Desa Wisata & Pratinjau Impor Excel -->
+  <div id="dnc-modal-info" class="dnc-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dnc-modal-info-judul">
+    <div class="dnc-modal dnc-modal-lebar">
+      <div class="dnc-modal-header">
+        <h3 id="dnc-modal-info-judul" class="dnc-modal-judul">Detail Informasi</h3>
+        <button type="button" id="btn-info-tutup" class="dnc-modal-tutup" aria-label="Tutup detail">
+          <svg class="dnc-icon"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <div id="dnc-modal-info-body" class="dnc-modal-body"></div>
+      <div id="dnc-modal-info-footer" class="dnc-modal-footer">
+        <button type="button" id="btn-info-tutup-bawah" class="dnc-tombol dnc-tombol-sekunder">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus / Nonaktifkan -->
+  <div id="dnc-modal-konfirmasi" class="dnc-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dnc-konf-judul">
+    <div class="dnc-modal dnc-modal-kecil">
+      <div class="dnc-modal-header">
+        <h3 id="dnc-konf-judul" class="dnc-modal-judul">Konfirmasi Tindakan</h3>
+        <button type="button" id="btn-konf-tutup" class="dnc-modal-tutup" aria-label="Tutup konfirmasi">
+          <svg class="dnc-icon"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <div class="dnc-modal-body">
+        <p id="dnc-konf-pesan"></p>
+      </div>
+      <div class="dnc-modal-footer">
+        <button type="button" id="btn-konf-batal" class="dnc-tombol dnc-tombol-sekunder">Batal</button>
+        <button type="button" id="btn-konf-ya" class="dnc-tombol dnc-tombol-bahaya">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Menu Lainnya (HP) -->
+  <div id="dnc-sheet-lainnya" class="dnc-sheet-overlay" role="dialog" aria-modal="true" aria-label="Menu Lainnya">
+    <div class="dnc-sheet-panel">
+      <div class="dnc-sheet-handle"></div>
+      <div class="dnc-sheet-title">Menu &amp; Akses</div>
+      <div id="dnc-sheet-list" class="dnc-sheet-list"></div>
+    </div>
+  </div>
+
+  <!-- Wadah Toast Notifikasi -->
+  <div id="dnc-toast-container" class="dnc-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
