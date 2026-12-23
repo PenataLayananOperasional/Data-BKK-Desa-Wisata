@@ -304,7 +304,6 @@ const stateMemori = {
   penggunaList: [],
   halaman: { m2: 1, m5: 1 },
   perHalamanM2: 15,
-  m4Tertutup: new Set(),
   chartBar: null,
   chartDonut: null
 };
@@ -320,7 +319,7 @@ const META_MENU = {
   },
   'DNC-M4': {
     judul: 'Aktivitas Kegiatan',
-    sub: 'Rincian kegiatan pembangunan dan pengadaan sarpras yang dikelompokkan per kalurahan dan tahun anggaran'
+    sub: 'Matriks rekapitulasi kegiatan, pagu, realisasi, dan serapan BKK per kalurahan dan tahun anggaran'
   },
   'DNC-M5': {
     judul: 'Manajemen Pengguna Admin',
@@ -1990,63 +1989,46 @@ function hitungPaguBlokTahunM4(items, alokasiById, alokasiByKey) {
   };
 }
 
-function sinkronTombolToggleSemuaM4() {
-  const btn = document.getElementById('btn-m4-toggle-semua');
-  const wadah = document.getElementById('m4-grup-container');
-  if (!btn || !wadah) return;
-
-  const cards = [...wadah.querySelectorAll('.dnc-kalurahan-card')];
-  if (!cards.length) {
-    btn.disabled = true;
-    btn.dataset.state = 'terbuka';
-    const sp = btn.querySelector('span');
-    if (sp) sp.textContent = 'Ciutkan Semua';
-    return;
-  }
-
-  btn.disabled = false;
-  const semuaTertutup = cards.every(c => c.classList.contains('tertutup'));
-  btn.dataset.state = semuaTertutup ? 'tertutup' : 'terbuka';
-  const sp = btn.querySelector('span');
-  if (sp) sp.textContent = semuaTertutup ? 'Bentangkan Semua' : 'Ciutkan Semua';
-}
-
-function toggleSemuaGrupM4() {
-  const btn = document.getElementById('btn-m4-toggle-semua');
-  const wadah = document.getElementById('m4-grup-container');
-  if (!btn || !wadah) return;
-
-  const cards = [...wadah.querySelectorAll('.dnc-kalurahan-card')];
-  if (!cards.length) return;
-
-  const akanTutup = btn.dataset.state !== 'tertutup';
-  cards.forEach(card => {
-    const key = card.dataset.kalCard || '';
-    card.classList.toggle('tertutup', akanTutup);
-    const hdr = card.querySelector('.dnc-kalurahan-header');
-    if (hdr) hdr.setAttribute('aria-expanded', akanTutup ? 'false' : 'true');
-    if (key) {
-      if (akanTutup) stateMemori.m4Tertutup.add(key);
-      else stateMemori.m4Tertutup.delete(key);
-    }
-  });
-  sinkronTombolToggleSemuaM4();
-}
-
 function renderTabelM4() {
-  const wadah = document.getElementById('m4-grup-container');
+  const wadah = document.getElementById('m4-matrik-container');
+  const tabel = document.getElementById('tabel-m4-matrik');
+  const thead = document.getElementById('thead-m4-matrik');
+  const tbody = document.getElementById('tbody-m4-matrik');
+  const tfoot = document.getElementById('tfoot-m4-matrik');
   const info = document.getElementById('m4-ringkasan-info');
-  if (!wadah) return;
+  if (!tbody || !thead) return;
 
   const admin = isAdmin();
   const rows = ambilAktivitasTerfilterM4();
+  const totalCols = admin ? 10 : 9;
+
+  const kelasSerapan = nilai => {
+    const n = Number(nilai) || 0;
+    if (n >= 80) return 'dnc-matrik-serapan-tinggi';
+    if (n >= 50) return 'dnc-matrik-serapan-sedang';
+    return 'dnc-matrik-serapan-rendah';
+  };
+
+  const thAksi = admin ? '<th class="dnc-matrik-col-aksi dnc-teks-kanan">Aksi</th>' : '';
+  thead.innerHTML = `<tr>
+    <th class="dnc-matrik-col-no">No</th>
+    <th class="dnc-matrik-col-kal">Kalurahan / Kapanewon</th>
+    <th class="dnc-matrik-col-tahun">Tahun</th>
+    <th class="dnc-matrik-col-akt">Aktivitas Kegiatan</th>
+    <th class="dnc-matrik-col-uang dnc-teks-kanan">Pagu</th>
+    <th class="dnc-matrik-col-uang dnc-teks-kanan">Tahap 1</th>
+    <th class="dnc-matrik-col-uang dnc-teks-kanan">Tahap 2</th>
+    <th class="dnc-matrik-col-uang dnc-teks-kanan">Total Realisasi</th>
+    <th class="dnc-matrik-col-status">Status Tinjauan</th>
+    ${thAksi}
+  </tr>`;
 
   if (!rows.length) {
     if (info) {
       info.innerHTML = 'Menampilkan <strong>0</strong> kalurahan dan <strong>0</strong> aktivitas';
     }
-    wadah.innerHTML = '<div class="dnc-m4-kosong">Belum ada data aktivitas kegiatan yang sesuai filter.</div>';
-    sinkronTombolToggleSemuaM4();
+    tbody.innerHTML = `<tr><td colspan="${totalCols}" class="dnc-m4-kosong">Belum ada data aktivitas kegiatan yang sesuai filter.</td></tr>`;
+    if (tfoot) tfoot.innerHTML = '';
     return;
   }
 
@@ -2079,6 +2061,8 @@ function renderTabelM4() {
         tahunMap: new Map(),
         totalAktivitas: 0,
         totalPagu: 0,
+        totalTahap1: 0,
+        totalTahap2: 0,
         totalRealisasi: 0,
         jmlBelumTercatat: 0
       });
@@ -2090,6 +2074,8 @@ function renderTabelM4() {
     }
     grup.tahunMap.get(tahun).push(r);
     grup.totalAktivitas++;
+    grup.totalTahap1 = bulat2(grup.totalTahap1 + (Number(r.realisasiTahap1) || 0));
+    grup.totalTahap2 = bulat2(grup.totalTahap2 + (Number(r.realisasiTahap2) || 0));
     grup.totalRealisasi = bulat2(grup.totalRealisasi + (Number(r.totalRealisasi) || 0));
     if (r.statusTinjauan === 'Realisasi Belum Tercatat') {
       grup.jmlBelumTercatat++;
@@ -2101,6 +2087,8 @@ function renderTabelM4() {
   );
 
   let grandPagu = 0;
+  let grandT1 = 0;
+  let grandT2 = 0;
   let grandReal = 0;
   let grandBelum = 0;
 
@@ -2109,12 +2097,16 @@ function renderTabelM4() {
       .sort((a, b) => b[0] - a[0])
       .map(([tahun, items]) => {
         const infoPagu = hitungPaguBlokTahunM4(items, alokasiById, alokasiByKey);
+        const tahap1 = bulat2(items.reduce((s, x) => s + (Number(x.realisasiTahap1) || 0), 0));
+        const tahap2 = bulat2(items.reduce((s, x) => s + (Number(x.realisasiTahap2) || 0), 0));
         const realisasi = bulat2(items.reduce((s, x) => s + (Number(x.totalRealisasi) || 0), 0));
         return {
           tahun,
           items,
           pagu: infoPagu.pagu,
           isPaket: infoPagu.isPaket,
+          tahap1,
+          tahap2,
           realisasi,
           serapan: infoPagu.pagu > 0 ? bulat2((realisasi / infoPagu.pagu) * 100) : 0
         };
@@ -2122,144 +2114,112 @@ function renderTabelM4() {
     grup.tahunList = tahunList;
     grup.totalPagu = bulat2(tahunList.reduce((s, th) => s + th.pagu, 0));
     grandPagu = bulat2(grandPagu + grup.totalPagu);
+    grandT1 = bulat2(grandT1 + grup.totalTahap1);
+    grandT2 = bulat2(grandT2 + grup.totalTahap2);
     grandReal = bulat2(grandReal + grup.totalRealisasi);
     grandBelum += grup.jmlBelumTercatat;
   }
+
+  const grandSerapan = grandPagu > 0 ? bulat2((grandReal / grandPagu) * 100) : 0;
 
   if (info) {
     const badgeBelum = grandBelum > 0
       ? ` <span class="dnc-badge dnc-badge-bahaya">${grandBelum} belum tercatat</span>`
       : '';
-    info.innerHTML = `Menampilkan <strong>${grupList.length}</strong> kalurahan, <strong>${rows.length}</strong> aktivitas &bull; Total Pagu: <strong class="dnc-angka">${esc(formatRupiah(grandPagu))}</strong> &bull; Realisasi: <strong class="dnc-angka">${esc(formatRupiah(grandReal))}</strong>${badgeBelum}`;
+    info.innerHTML = `Menampilkan <strong>${grupList.length}</strong> kalurahan, <strong>${rows.length}</strong> aktivitas &bull; Total Pagu: <strong class="dnc-angka">${esc(formatRupiah(grandPagu))}</strong> &bull; Realisasi: <strong class="dnc-angka">${esc(formatRupiah(grandReal))}</strong> (<strong class="dnc-angka ${kelasSerapan(grandSerapan)}">${esc(formatPersen(grandSerapan))}</strong>)${badgeBelum}`;
   }
 
-  const theadCols = [
-    '<th>Aktivitas</th>',
-    '<th class="dnc-teks-kanan">Pagu Aktivitas</th>',
-    '<th class="dnc-teks-kanan">Tahap 1</th>',
-    '<th class="dnc-teks-kanan">Tahap 2</th>',
-    '<th class="dnc-teks-kanan">Total Realisasi</th>',
-    '<th>Status Tinjauan</th>'
-  ];
-  if (admin) {
-    theadCols.push('<th class="dnc-teks-kanan">Aksi</th>');
-  }
-  const theadHtml = theadCols.join('');
-
-  wadah.innerHTML = grupList.map(grup => {
-    const isTertutup = stateMemori.m4Tertutup.has(grup.key);
+  const bodyChunks = [];
+  grupList.forEach((grup, idxGrup) => {
+    const isGenap = idxGrup % 2 === 1;
+    const kelasGenap = isGenap ? ' dnc-matrik-grup-genap' : '';
     const serapanGrup = grup.totalPagu > 0 ? bulat2((grup.totalRealisasi / grup.totalPagu) * 100) : 0;
-    const chipsTahun = grup.tahunList
-      .map(th => `<span class="dnc-tahun-chip">${esc(th.tahun || '-')}</span>`)
-      .join('');
-    const badgeBelumGrup = grup.jmlBelumTercatat > 0
-      ? `<span class="dnc-badge dnc-badge-bahaya">${grup.jmlBelumTercatat} belum tercatat</span>`
-      : '';
+    let isBarisPertamaKal = true;
 
-    const blokTahunHtml = grup.tahunList.map(th => {
-      const barisHtml = th.items.map(r => {
+    grup.tahunList.forEach(th => {
+      let isBarisPertamaTahun = true;
+
+      th.items.forEach(r => {
+        const clsBaris = ['dnc-matrik-baris'];
+        if (isGenap) clsBaris.push('dnc-matrik-grup-genap');
+        if (isBarisPertamaKal) clsBaris.push('dnc-matrik-awal-kal');
+        else clsBaris.push('dnc-matrik-baris-lanjut');
+        if (isBarisPertamaTahun) clsBaris.push('dnc-matrik-awal-tahun');
+
+        const selNo = isBarisPertamaKal
+          ? `<td class="dnc-matrik-col-no dnc-angka" data-label="No">${idxGrup + 1}</td>`
+          : `<td class="dnc-matrik-col-no dnc-matrik-sel-sama" data-label="No">${idxGrup + 1}</td>`;
+
+        const selKal = isBarisPertamaKal
+          ? `<td class="dnc-matrik-col-kal" data-label="Kalurahan"><div class="dnc-tabel-judul-utama">${esc(grup.kalurahan)}</div><div class="dnc-tabel-sub">${esc(grup.kapanewon)}</div></td>`
+          : `<td class="dnc-matrik-col-kal dnc-matrik-sel-sama" data-label="Kalurahan">${esc(grup.kalurahan)}</td>`;
+
+        const tagPaket = th.isPaket ? '<span class="dnc-matrik-paket-tag">Pagu Paket</span>' : '';
+        const selTahun = isBarisPertamaTahun
+          ? `<td class="dnc-matrik-col-tahun dnc-angka" data-label="Tahun"><div class="dnc-tebal">${esc(th.tahun || '-')}</div>${tagPaket}</td>`
+          : `<td class="dnc-matrik-col-tahun dnc-matrik-sel-sama" data-label="Tahun">${esc(th.tahun || '-')}</td>`;
+
         const subCatatan = r.catatanLapangan ? `<div class="dnc-tabel-sub">${esc(r.catatanLapangan)}</div>` : '';
         const subTotal = r.modeRealisasi === 'Input Total Langsung' ? '<div class="dnc-tabel-sub">Input Total</div>' : '';
         const tdAksi = admin
-          ? `<td class="dnc-sel-aksi"><div class="dnc-grup-aksi">
+          ? `<td class="dnc-matrik-col-aksi dnc-sel-aksi" data-label="Aksi"><div class="dnc-grup-aksi">
               <button type="button" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" data-m4-edit="${esc(r.id)}">Ubah</button>
               <button type="button" class="dnc-tombol dnc-tombol-bahaya-lunak dnc-tombol-kecil" data-m4-hapus="${esc(r.id)}">Hapus</button>
             </div></td>`
           : '';
-        return `<tr>
-          <td data-label="Aktivitas"><div class="dnc-tabel-judul-utama">${esc(r.namaAktivitas)}</div>${subCatatan}</td>
-          <td class="dnc-teks-kanan dnc-angka" data-label="Pagu Aktivitas">${r.paguAktivitas ? formatRupiah(r.paguAktivitas) : '-'}</td>
-          <td class="dnc-teks-kanan dnc-angka" data-label="Tahap 1">${formatRupiah(r.realisasiTahap1)}</td>
-          <td class="dnc-teks-kanan dnc-angka" data-label="Tahap 2">${formatRupiah(r.realisasiTahap2)}</td>
-          <td class="dnc-teks-kanan dnc-angka dnc-tebal" data-label="Total Realisasi">${formatRupiah(r.totalRealisasi)}${subTotal}</td>
-          <td data-label="Status Tinjauan">${badgeStatusTinjauan(r.statusTinjauan)}</td>
+
+        bodyChunks.push(`<tr class="${clsBaris.join(' ')}">
+          ${selNo}
+          ${selKal}
+          ${selTahun}
+          <td class="dnc-matrik-col-akt" data-label="Aktivitas"><div class="dnc-tabel-judul-utama">${esc(r.namaAktivitas)}</div>${subCatatan}</td>
+          <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Pagu">${r.paguAktivitas ? formatRupiah(r.paguAktivitas) : '-'}</td>
+          <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Tahap 1">${formatRupiah(r.realisasiTahap1)}</td>
+          <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Tahap 2">${formatRupiah(r.realisasiTahap2)}</td>
+          <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka dnc-tebal" data-label="Total Realisasi">${formatRupiah(r.totalRealisasi)}${subTotal}</td>
+          <td class="dnc-matrik-col-status" data-label="Status Tinjauan">${badgeStatusTinjauan(r.statusTinjauan)}</td>
           ${tdAksi}
-        </tr>`;
-      }).join('');
+        </tr>`);
 
-      return `
-        <div class="dnc-tahun-blok">
-          <div class="dnc-tahun-header">
-            <div class="dnc-tahun-judul">
-              <span>Tahun Anggaran ${esc(th.tahun || '-')}</span>
-              <span class="dnc-badge dnc-badge-primer">${th.items.length} aktivitas</span>
-              ${th.isPaket ? '<span class="dnc-badge dnc-badge-info">Pagu Per Paket</span>' : ''}
-            </div>
-            <div class="dnc-tahun-rekap">
-              <span>Pagu: <strong class="dnc-angka">${esc(formatRupiah(th.pagu))}</strong></span>
-              <span>Realisasi: <strong class="dnc-angka">${esc(formatRupiah(th.realisasi))}</strong></span>
-              <span>Serapan: <strong class="dnc-angka">${esc(formatPersen(th.serapan))}</strong></span>
-            </div>
-          </div>
-          <div class="dnc-pembungkus-tabel">
-            <table class="dnc-tabel dnc-tabel-ringkas">
-              <thead><tr>${theadHtml}</tr></thead>
-              <tbody>${barisHtml}</tbody>
-            </table>
-          </div>
-        </div>`;
-    }).join('');
-
-    return `
-      <article class="dnc-kalurahan-card${isTertutup ? ' tertutup' : ''}" data-kal-card="${esc(grup.key)}">
-        <button type="button" class="dnc-kalurahan-header" data-kal-toggle="${esc(grup.key)}" aria-expanded="${isTertutup ? 'false' : 'true'}">
-          <div class="dnc-kalurahan-identitas">
-            <div class="dnc-kalurahan-judul-row">
-              <span class="dnc-kalurahan-nama">${esc(grup.kalurahan)}</span>
-              <span class="dnc-badge dnc-badge-netral">${esc(grup.kapanewon)}</span>
-              ${badgeBelumGrup}
-            </div>
-            <div class="dnc-kalurahan-sub">
-              <span>${grup.totalAktivitas} aktivitas</span>
-              <span>&bull;</span>
-              <span class="dnc-kalurahan-tahun-list">${chipsTahun}</span>
-            </div>
-          </div>
-          <div class="dnc-kalurahan-meta">
-            <div class="dnc-kalurahan-stat">
-              <span class="dnc-kalurahan-stat-label">Total Pagu</span>
-              <span class="dnc-kalurahan-stat-nilai">${esc(formatRupiah(grup.totalPagu))}</span>
-            </div>
-            <div class="dnc-kalurahan-stat">
-              <span class="dnc-kalurahan-stat-label">Realisasi</span>
-              <span class="dnc-kalurahan-stat-nilai">${esc(formatRupiah(grup.totalRealisasi))}</span>
-            </div>
-            <div class="dnc-kalurahan-stat">
-              <span class="dnc-kalurahan-stat-label">Serapan</span>
-              <span class="dnc-kalurahan-stat-nilai">${esc(formatPersen(serapanGrup))}</span>
-            </div>
-            <span class="dnc-kalurahan-chevron" aria-hidden="true">
-              <svg class="dnc-icon dnc-icon-sm"><use href="#icon-chevron-down"></use></svg>
-            </span>
-          </div>
-        </button>
-        <div class="dnc-kalurahan-body">${blokTahunHtml}</div>
-      </article>`;
-  }).join('');
-
-  wadah.querySelectorAll('button[data-kal-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.dnc-kalurahan-card');
-      const key = btn.dataset.kalToggle || '';
-      if (!card) return;
-      const jadiTertutup = card.classList.toggle('tertutup');
-      btn.setAttribute('aria-expanded', jadiTertutup ? 'false' : 'true');
-      if (key) {
-        if (jadiTertutup) stateMemori.m4Tertutup.add(key);
-        else stateMemori.m4Tertutup.delete(key);
-      }
-      sinkronTombolToggleSemuaM4();
+        isBarisPertamaKal = false;
+        isBarisPertamaTahun = false;
+      });
     });
+
+    const tdSubtotalAksi = admin ? '<td class="dnc-matrik-col-aksi" data-label="Aksi"></td>' : '';
+    bodyChunks.push(`<tr class="dnc-matrik-subtotal${kelasGenap}">
+      <td colspan="4" class="dnc-matrik-subtotal-judul" data-label="Subtotal">Subtotal ${esc(grup.kalurahan)} (${grup.totalAktivitas} aktivitas)</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Pagu">${esc(formatRupiah(grup.totalPagu))}</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Tahap 1">${esc(formatRupiah(grup.totalTahap1))}</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Tahap 2">${esc(formatRupiah(grup.totalTahap2))}</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Realisasi">${esc(formatRupiah(grup.totalRealisasi))}</td>
+      <td class="dnc-matrik-col-status dnc-angka ${kelasSerapan(serapanGrup)}" data-label="Serapan">Serapan ${esc(formatPersen(serapanGrup))}</td>
+      ${tdSubtotalAksi}
+    </tr>`);
   });
 
-  wadah.querySelectorAll('button[data-m4-edit]').forEach(btn => {
+  tbody.innerHTML = bodyChunks.join('');
+
+  if (tfoot) {
+    const tdGrandAksi = admin ? '<td class="dnc-matrik-col-aksi" data-label="Aksi"></td>' : '';
+    tfoot.innerHTML = `<tr class="dnc-matrik-grandtotal">
+      <td colspan="4" class="dnc-matrik-subtotal-judul" data-label="Total Keseluruhan">Total Keseluruhan (${grupList.length} kalurahan &bull; ${rows.length} aktivitas)</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Pagu">${esc(formatRupiah(grandPagu))}</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Tahap 1">${esc(formatRupiah(grandT1))}</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Tahap 2">${esc(formatRupiah(grandT2))}</td>
+      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Realisasi">${esc(formatRupiah(grandReal))}</td>
+      <td class="dnc-matrik-col-status dnc-angka ${kelasSerapan(grandSerapan)}" data-label="Serapan">Serapan ${esc(formatPersen(grandSerapan))}</td>
+      ${tdGrandAksi}
+    </tr>`;
+  }
+
+  const rootBind = wadah || tabel || tbody;
+  rootBind.querySelectorAll('button[data-m4-edit]').forEach(btn => {
     btn.addEventListener('click', () => bukaFormAktivitasModal(btn.dataset.m4Edit));
   });
-  wadah.querySelectorAll('button[data-m4-hapus]').forEach(btn => {
+  rootBind.querySelectorAll('button[data-m4-hapus]').forEach(btn => {
     btn.addEventListener('click', () => hapusAktivitas(btn.dataset.m4Hapus));
   });
-
-  sinkronTombolToggleSemuaM4();
 }
 
 function bukaFormAktivitasModal(idEdit = null) {
@@ -3191,7 +3151,6 @@ function ikatEventUtama() {
   document.getElementById('btn-m4-reload')?.addEventListener('click', function () {
     denganLoading(this, 'Memuat...', () => muatMenuM4(true, true));
   });
-  document.getElementById('btn-m4-toggle-semua')?.addEventListener('click', toggleSemuaGrupM4);
   document.getElementById('m4-cari')?.addEventListener('input', debounce(() => { renderTabelM4(); }, 250));
   ['m4-filter-kalurahan', 'm4-filter-kapanewon', 'm4-filter-tahun', 'm4-filter-tinjauan', 'm4-filter-catatan'].forEach(id => {
     document.getElementById(id)?.addEventListener('change', () => { renderTabelM4(); });

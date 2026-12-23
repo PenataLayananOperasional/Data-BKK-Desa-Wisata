@@ -1501,7 +1501,7 @@ h1, h2, h3, h4, p {
   border-radius: 8px;
 }
 
-/* ---------- Grup Aktivitas Kegiatan per Kalurahan (DNC-M4) ---------- */
+/* ---------- Matriks Aktivitas Kegiatan (DNC-M4) ---------- */
 .dnc-m4-ringkasan-bar {
   padding: 11px 16px;
   border-bottom: 1px solid var(--border);
@@ -1526,215 +1526,188 @@ h1, h2, h3, h4, p {
   color: var(--text-main);
 }
 
-.dnc-m4-ringkasan-aksi {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.dnc-m4-grup-list {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background: var(--surface-subtle);
-}
-
-.dnc-kalurahan-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.dnc-kalurahan-card:hover {
-  box-shadow: var(--shadow-md);
-}
-
-.dnc-kalurahan-header {
+.dnc-m4-matrik-wrap {
   width: 100%;
-  border: none;
-  border-bottom: 1px solid var(--border);
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--surface);
+}
+
+.dnc-tabel-matrik {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+}
+
+.dnc-tabel-matrik thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
   background: var(--bg-accent);
-  padding: 13px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  text-align: left;
-  cursor: pointer;
-  transition: background var(--transition);
-}
-
-.dnc-kalurahan-header:hover {
-  background: #DCF5F0;
-}
-
-.dnc-kalurahan-card.tertutup .dnc-kalurahan-header {
-  border-bottom-color: transparent;
-}
-
-.dnc-kalurahan-card.tertutup .dnc-kalurahan-body {
-  display: none;
-}
-
-.dnc-kalurahan-identitas {
-  flex: 1 1 240px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.dnc-kalurahan-judul-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.dnc-kalurahan-nama {
-  font-size: 15.5px;
-  font-weight: 700;
   color: var(--text-main);
-  line-height: 1.25;
-}
-
-.dnc-kalurahan-sub {
-  font-size: 12px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.dnc-kalurahan-tahun-list {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
-.dnc-tahun-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--primary-soft-strong);
-  color: var(--secondary);
   font-size: 11px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.dnc-kalurahan-meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.dnc-kalurahan-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1px;
-  min-width: 96px;
-}
-
-.dnc-kalurahan-stat-label {
-  font-size: 10.5px;
-  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  padding: 10px 10px;
+  border-bottom: 2px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
-.dnc-kalurahan-stat-nilai {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-main);
-  font-variant-numeric: tabular-nums;
+.dnc-tabel-matrik thead th:last-child {
+  border-right: none;
 }
 
-.dnc-kalurahan-chevron {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
+.dnc-tabel-matrik tbody td,
+.dnc-tabel-matrik tfoot td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.38;
 }
 
-.dnc-kalurahan-card.tertutup .dnc-kalurahan-chevron {
-  transform: rotate(-90deg);
+.dnc-tabel-matrik tbody td:last-child,
+.dnc-tabel-matrik tfoot td:last-child {
+  border-right: none;
 }
 
-.dnc-kalurahan-body {
-  background: var(--surface);
+.dnc-matrik-col-no {
+  width: 44px;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.dnc-tahun-blok {
+.dnc-matrik-col-kal {
+  min-width: 138px;
+}
+
+.dnc-matrik-col-tahun {
+  width: 64px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dnc-matrik-col-akt {
+  min-width: 220px;
+}
+
+.dnc-matrik-col-uang {
+  width: 124px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dnc-matrik-col-status {
+  width: 132px;
+  white-space: nowrap;
+}
+
+.dnc-matrik-col-aksi {
+  width: 116px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dnc-tabel-matrik tbody tr.dnc-matrik-grup-genap td {
+  background: #F4FBF9;
+}
+
+.dnc-tabel-matrik tbody tr.dnc-matrik-awal-kal td {
+  border-top: 2px solid var(--border-strong);
+}
+
+.dnc-tabel-matrik tbody tr.dnc-matrik-awal-tahun td:not(.dnc-matrik-sel-sama) {
   border-top: 1px solid var(--border-strong);
 }
 
-.dnc-tahun-blok:first-child {
-  border-top: none;
+.dnc-tabel-matrik tbody tr:not(.dnc-matrik-subtotal):hover td {
+  background: #E8F8F5;
 }
 
-.dnc-tahun-header {
-  padding: 9px 16px;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border);
+.dnc-tabel-matrik tbody tr.dnc-matrik-baris-lanjut td.dnc-matrik-sel-sama {
+  color: transparent;
+  user-select: none;
+}
+
+.dnc-tabel-matrik tbody tr.dnc-matrik-baris-lanjut td.dnc-matrik-sel-sama .dnc-tabel-sub {
+  color: transparent;
+}
+
+.dnc-matrik-paket-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--info-soft);
+  color: var(--info);
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.dnc-tabel-matrik tbody tr.dnc-matrik-subtotal td {
+  background: var(--bg-accent);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 12px;
+  border-top: 1px dashed var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+.dnc-matrik-subtotal-judul {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.dnc-tahun-judul {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
+  flex-wrap: wrap;
   color: var(--secondary);
 }
 
-.dnc-tahun-rekap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
+.dnc-matrik-serapan-tinggi {
+  color: var(--success);
+  font-weight: 700;
 }
 
-.dnc-tahun-rekap strong {
-  color: var(--text-main);
+.dnc-matrik-serapan-sedang {
+  color: var(--warning-text);
+  font-weight: 700;
+}
+
+.dnc-matrik-serapan-rendah {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--secondary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 12.5px;
+  border-top: 2px solid var(--primary);
+  border-bottom: none;
+  border-right-color: rgba(255, 255, 255, 0.16);
+  padding: 11px 10px;
+  vertical-align: middle;
+}
+
+.dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td:last-child {
+  border-right: none;
 }
 
 .dnc-m4-kosong {
-  padding: 38px 16px;
+  padding: 36px 16px;
   text-align: center;
   color: var(--text-muted);
   font-size: 13.5px;
   background: var(--surface);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
 }
 
 /* ---------- Detail Modal & Impor Excel ---------- */
@@ -2468,41 +2441,123 @@ h1, h2, h3, h4, p {
     max-width: none;
   }
 
-  /* Grup Aktivitas Kegiatan per Kalurahan HP */
+  /* Matriks Aktivitas Kegiatan HP */
   .dnc-m4-ringkasan-bar {
     padding: 10px 12px;
   }
 
-  .dnc-m4-ringkasan-aksi .dnc-tombol {
-    min-height: 44px;
+  .dnc-m4-matrik-wrap {
+    max-height: none;
+    overflow: visible;
+    background: transparent;
   }
 
-  .dnc-m4-grup-list {
-    padding: 10px;
-    gap: 12px;
-  }
-
-  .dnc-kalurahan-header {
-    padding: 12px;
-    min-height: 44px;
-    align-items: flex-start;
-  }
-
-  .dnc-kalurahan-meta {
+  .dnc-tabel-matrik tfoot,
+  .dnc-tabel-matrik tfoot tr,
+  .dnc-tabel-matrik tfoot td {
+    display: block;
     width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--border-strong);
+    box-sizing: border-box;
   }
 
-  .dnc-kalurahan-stat {
-    align-items: flex-start;
+  .dnc-tabel-matrik tbody tr.dnc-matrik-awal-kal td,
+  .dnc-tabel-matrik tbody tr.dnc-matrik-awal-tahun td {
+    border-top: none;
+  }
+
+  .dnc-tabel-matrik tbody tr.dnc-matrik-grup-genap td,
+  .dnc-tabel-matrik tbody tr:not(.dnc-matrik-subtotal):hover td {
+    background: transparent;
+  }
+
+  .dnc-tabel-matrik tbody td,
+  .dnc-tabel-matrik tbody td:last-child,
+  .dnc-tabel-matrik tfoot td,
+  .dnc-tabel-matrik tfoot td:last-child {
+    border-right: none;
+  }
+
+  .dnc-tabel-matrik tbody tr.dnc-matrik-baris-lanjut td.dnc-matrik-sel-sama,
+  .dnc-tabel-matrik tbody tr.dnc-matrik-baris-lanjut td.dnc-matrik-sel-sama .dnc-tabel-sub {
+    color: inherit;
+    user-select: auto;
+  }
+
+  .dnc-matrik-col-no,
+  .dnc-matrik-col-kal,
+  .dnc-matrik-col-tahun,
+  .dnc-matrik-col-akt,
+  .dnc-matrik-col-uang,
+  .dnc-matrik-col-status,
+  .dnc-matrik-col-aksi {
+    width: auto;
     min-width: 0;
+    text-align: right;
+    white-space: normal;
   }
 
-  .dnc-tahun-header {
-    padding: 9px 12px;
+  .dnc-tabel-matrik tbody tr.dnc-matrik-subtotal {
+    background: var(--bg-accent);
+    border-color: var(--border-strong);
+  }
+
+  .dnc-tabel-matrik tbody tr.dnc-matrik-subtotal td {
+    background: transparent;
+    border-top: none;
+    border-bottom: 1px dashed var(--border-strong);
+    padding: 7px 12px;
+  }
+
+  .dnc-tabel-matrik tbody tr.dnc-matrik-subtotal td:first-child,
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td:first-child {
+    display: block;
+    text-align: left;
+  }
+
+  .dnc-tabel-matrik tbody tr.dnc-matrik-subtotal td:first-child::before,
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td:first-child::before {
+    display: none;
+  }
+
+  .dnc-tabel-matrik tbody tr.dnc-matrik-subtotal td.dnc-matrik-sel-kosong,
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td.dnc-matrik-sel-kosong {
+    display: none;
+  }
+
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal {
+    margin: 12px;
+    width: auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: var(--secondary);
+  }
+
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: transparent;
+    border-top: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px 12px;
+    text-align: right;
+  }
+
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(240, 253, 250, 0.85);
+    text-align: left;
+  }
+
+  .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td:last-child {
+    border-bottom: none;
   }
 
   .dnc-select-ringkas {

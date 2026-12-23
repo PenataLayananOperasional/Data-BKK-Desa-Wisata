@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="Sistem Monitoring dan Evaluasi BKK Sarpras Desa Wisata">
   <meta name="twitter:description" content="Sistem Monitoring dan Evaluasi Pelaksanaan BKK Sarpras Desa Wisata Tahun Anggaran 2022–2026.">
   <meta name="twitter:image" content="./favicon.png">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
 
@@ -498,7 +498,7 @@
           <div class="dnc-header-halaman">
             <div>
               <h2 class="dnc-judul-halaman">Aktivitas Kegiatan</h2>
-              <p class="dnc-subjudul-halaman">Rincian kegiatan pembangunan dan pengadaan sarpras yang dikelompokkan per kalurahan dan tahun anggaran</p>
+              <p class="dnc-subjudul-halaman">Matrik rincian kegiatan pembangunan dan pengadaan sarpras per kalurahan dan tahun anggaran lengkap dengan subtotal dan total keseluruhan</p>
             </div>
             <div class="dnc-header-aksi">
               <button type="button" id="btn-m4-impor" class="dnc-tombol dnc-tombol-aksen dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
@@ -562,14 +562,27 @@
             </div>
             <div id="m4-ringkasan-bar" class="dnc-m4-ringkasan-bar">
               <div id="m4-ringkasan-info" class="dnc-m4-ringkasan-info">Memuat ringkasan aktivitas kegiatan...</div>
-              <div class="dnc-m4-ringkasan-aksi">
-                <button type="button" id="btn-m4-toggle-semua" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" data-state="terbuka">
-                  <svg class="dnc-icon dnc-icon-sm"><use href="#icon-chevron-down"></use></svg>
-                  <span>Ciutkan Semua</span>
-                </button>
-              </div>
             </div>
-            <div id="m4-grup-container" class="dnc-m4-grup-list"></div>
+            <div id="m4-matrik-container" class="dnc-m4-matrik-wrap">
+              <table id="tabel-m4-matrik" class="dnc-tabel-matrik" aria-label="Matrik Aktivitas Kegiatan">
+                <thead id="thead-m4-matrik">
+                  <tr>
+                    <th class="dnc-matrik-col-no">No</th>
+                    <th class="dnc-matrik-col-kal">Kalurahan</th>
+                    <th class="dnc-matrik-col-tahun">Tahun</th>
+                    <th class="dnc-matrik-col-akt">Aktivitas Kegiatan</th>
+                    <th class="dnc-matrik-col-uang">Pagu Aktivitas</th>
+                    <th class="dnc-matrik-col-uang">Tahap 1</th>
+                    <th class="dnc-matrik-col-uang">Tahap 2</th>
+                    <th class="dnc-matrik-col-uang">Total Realisasi</th>
+                    <th class="dnc-matrik-col-status">Status Tinjauan</th>
+                    <th class="dnc-matrik-col-aksi dnc-khusus-admin dnc-disembunyikan">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-m4-matrik"></tbody>
+                <tfoot id="tfoot-m4-matrik"></tfoot>
+              </table>
+            </div>
           </article>
         </section>
 
@@ -723,6 +736,6 @@
   <!-- Wadah Toast Notifikasi -->
   <div id="dnc-toast-container" class="dnc-toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>
