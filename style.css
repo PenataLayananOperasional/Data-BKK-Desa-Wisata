@@ -1683,19 +1683,13 @@ h1, h2, h3, h4, p {
   font-weight: 700;
 }
 
+.dnc-tabel-matrik tfoot,
+.dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal {
+  display: none !important;
+}
+
 .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td {
-  position: sticky;
-  bottom: 0;
-  z-index: 3;
-  background: var(--secondary);
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 12.5px;
-  border-top: 2px solid var(--primary);
-  border-bottom: none;
-  border-right-color: rgba(255, 255, 255, 0.16);
-  padding: 11px 10px;
-  vertical-align: middle;
+  display: none !important;
 }
 
 .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td:last-child {
@@ -2524,13 +2518,9 @@ h1, h2, h3, h4, p {
     display: none;
   }
 
+  .dnc-tabel-matrik tfoot,
   .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal {
-    margin: 12px;
-    width: auto;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    background: var(--secondary);
+    display: none !important;
   }
 
   .dnc-tabel-matrik tfoot tr.dnc-matrik-grandtotal td {

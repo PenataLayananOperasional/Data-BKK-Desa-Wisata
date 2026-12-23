@@ -2201,16 +2201,7 @@ function renderTabelM4() {
   tbody.innerHTML = bodyChunks.join('');
 
   if (tfoot) {
-    const tdGrandAksi = admin ? '<td class="dnc-matrik-col-aksi" data-label="Aksi"></td>' : '';
-    tfoot.innerHTML = `<tr class="dnc-matrik-grandtotal">
-      <td colspan="4" class="dnc-matrik-subtotal-judul" data-label="Total Keseluruhan">Total Keseluruhan (${grupList.length} kalurahan &bull; ${rows.length} aktivitas)</td>
-      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Pagu">${esc(formatRupiah(grandPagu))}</td>
-      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Tahap 1">${esc(formatRupiah(grandT1))}</td>
-      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Tahap 2">${esc(formatRupiah(grandT2))}</td>
-      <td class="dnc-matrik-col-uang dnc-teks-kanan dnc-angka" data-label="Total Realisasi">${esc(formatRupiah(grandReal))}</td>
-      <td class="dnc-matrik-col-status dnc-angka ${kelasSerapan(grandSerapan)}" data-label="Serapan">Serapan ${esc(formatPersen(grandSerapan))}</td>
-      ${tdGrandAksi}
-    </tr>`;
+    tfoot.innerHTML = '';
   }
 
   const rootBind = wadah || tabel || tbody;
