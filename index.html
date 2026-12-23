@@ -10,8 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230D9488'/%3E%3Cstop offset='100%25' stop-color='%23115E59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 42V28l16-10 16 10v14H16zm10 0V32h12v10' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/png" href="./favicon.png?v=2">
+  <link rel="apple-touch-icon" href="./favicon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sistem Monitoring dan Evaluasi BKK Sarpras Desa Wisata">
+  <meta property="og:description" content="Sistem Monitoring dan Evaluasi Pelaksanaan BKK Sarpras Desa Wisata Tahun Anggaran 2022–2026.">
+  <meta property="og:image" content="./favicon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sistem Monitoring dan Evaluasi BKK Sarpras Desa Wisata">
+  <meta name="twitter:description" content="Sistem Monitoring dan Evaluasi Pelaksanaan BKK Sarpras Desa Wisata Tahun Anggaran 2022–2026.">
+  <meta name="twitter:image" content="./favicon.png">
+  <link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
 
@@ -146,6 +155,17 @@
       <circle cx="12" cy="12" r="9"/>
       <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
     </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16"/>
+      <path d="M4 12h16"/>
+      <path d="M4 18h16"/>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="M15 18l-6-6 6-6"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
   </svg>
 
   <!-- ===== BLOK: DNC_LOGIN ===== -->
@@ -172,7 +192,7 @@
       <div class="dnc-login-card">
         <div class="dnc-login-card-head">
           <h1>Login Admin</h1>
-          <p>Masuk untuk mengelola data desa wisata, alokasi pagu tahunan, rincian aktivitas sarpras, impor Excel, dan pengguna Admin.</p>
+          <p>Masuk untuk mengelola data desa wisata, aktivitas kegiatan, impor Excel, dan pengguna Admin.</p>
         </div>
 
         <ul class="dnc-login-poin">
@@ -216,7 +236,7 @@
       </div>
     </div>
 
-    <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+    <footer class="dnc-footer">PENATA LAYANAN OPERASIONAL BIDANG PENGEMBANGAN DESTINASI</footer>
   </div>
 
   <!-- ===== BLOK: DNC_APP_SHELL ===== -->
@@ -244,10 +264,13 @@
         <div class="dnc-sidebar-logo">
           <svg class="dnc-icon"><use href="#icon-brand"></use></svg>
         </div>
-        <div>
+        <div class="dnc-sidebar-brand-info">
           <div class="dnc-sidebar-title">BKK Desa Wisata</div>
           <div class="dnc-sidebar-subtitle">Monitoring &amp; Evaluasi</div>
         </div>
+        <button type="button" id="btn-sidebar-collapse" class="dnc-sidebar-collapse-btn" title="Sembunyikan menu samping" aria-label="Sembunyikan menu samping" aria-expanded="true">
+          <svg class="dnc-icon dnc-icon-sm"><use href="#icon-chevron-left"></use></svg>
+        </button>
       </div>
 
       <div class="dnc-nav-section-label">Menu Utama</div>
@@ -260,13 +283,9 @@
           <svg class="dnc-icon"><use href="#icon-map-pin"></use></svg>
           <span class="dnc-nav-label">Data Desa Wisata</span>
         </button>
-        <button type="button" class="dnc-nav-item" data-menu="DNC-M3">
-          <svg class="dnc-icon"><use href="#icon-layers"></use></svg>
-          <span class="dnc-nav-label">Alokasi Pagu Tahunan</span>
-        </button>
         <button type="button" class="dnc-nav-item" data-menu="DNC-M4">
           <svg class="dnc-icon"><use href="#icon-list"></use></svg>
-          <span class="dnc-nav-label">Rincian Aktivitas Sarpras</span>
+          <span class="dnc-nav-label">Aktivitas Kegiatan</span>
         </button>
         <button type="button" class="dnc-nav-item dnc-khusus-admin dnc-disembunyikan" data-menu="DNC-M5">
           <svg class="dnc-icon"><use href="#icon-users"></use></svg>
@@ -298,9 +317,14 @@
       <div class="dnc-konten-inner">
 
         <header class="dnc-topbar-desktop">
-          <div class="dnc-topbar-kiri">
-            <h1 id="dnc-topbar-judul" class="dnc-topbar-judul">Dashboard Evaluasi BKK</h1>
-            <p id="dnc-topbar-sub" class="dnc-topbar-sub">Ringkasan kinerja pagu, realisasi, dan evaluasi BKK Sarpras Desa Wisata (2022–2026)</p>
+          <div class="dnc-topbar-kiri-wrap">
+            <button type="button" id="btn-toggle-sidebar" class="dnc-sidebar-toggle" title="Sembunyikan atau tampilkan menu samping" aria-label="Sembunyikan atau tampilkan menu samping" aria-expanded="true">
+              <svg class="dnc-icon"><use href="#icon-menu"></use></svg>
+            </button>
+            <div class="dnc-topbar-kiri">
+              <h1 id="dnc-topbar-judul" class="dnc-topbar-judul">Dashboard Evaluasi BKK</h1>
+              <p id="dnc-topbar-sub" class="dnc-topbar-sub">Ringkasan kinerja pagu, realisasi, dan evaluasi BKK Sarpras Desa Wisata (2022–2026)</p>
+            </div>
           </div>
           <div class="dnc-topbar-kanan">
             <div id="dnc-preview-topbar-slot"></div>
@@ -437,6 +461,12 @@
                 </select>
               </div>
               <div class="dnc-toolbar-kanan">
+                <select id="m2-per-halaman" class="dnc-select dnc-select-ringkas" aria-label="Jumlah data per halaman">
+                  <option value="15">15 / halaman</option>
+                  <option value="25">25 / halaman</option>
+                  <option value="50">50 / halaman</option>
+                  <option value="semua">Tampilkan Semua</option>
+                </select>
                 <button type="button" id="btn-m2-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
               </div>
             </div>
@@ -463,82 +493,12 @@
           </article>
         </section>
 
-        <!-- SECTION DNC-M3: Alokasi Pagu Tahunan -->
-        <section id="section-DNC-M3" class="dnc-section" aria-label="Alokasi Pagu Tahunan">
+        <!-- SECTION DNC-M4: Aktivitas Kegiatan -->
+        <section id="section-DNC-M4" class="dnc-section" aria-label="Aktivitas Kegiatan">
           <div class="dnc-header-halaman">
             <div>
-              <h2 class="dnc-judul-halaman">Alokasi Pagu Tahunan</h2>
-              <p class="dnc-subjudul-halaman">Rekapitulasi paket anggaran per kombinasi desa wisata dan tahun anggaran</p>
-            </div>
-            <div class="dnc-header-aksi">
-              <button type="button" id="btn-m3-reload" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">
-                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-refresh"></use></svg>
-                <span>Muat Ulang</span>
-              </button>
-              <button type="button" id="btn-m3-tambah" class="dnc-tombol dnc-tombol-primer dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
-                <svg class="dnc-icon dnc-icon-sm"><use href="#icon-plus"></use></svg>
-                <span>Tambah Alokasi</span>
-              </button>
-            </div>
-          </div>
-
-          <article class="dnc-kartu">
-            <div class="dnc-toolbar">
-              <div class="dnc-toolbar-kiri">
-                <div class="dnc-pencarian">
-                  <span class="dnc-pencarian-ikon">
-                    <svg class="dnc-icon dnc-icon-sm"><use href="#icon-search"></use></svg>
-                  </span>
-                  <input type="text" id="m3-cari" class="dnc-input" placeholder="Cari kode alokasi atau kalurahan...">
-                </div>
-                <select id="m3-filter-tahun" class="dnc-select" style="max-width:140px">
-                  <option value="">Semua Tahun</option>
-                </select>
-                <select id="m3-filter-kapanewon" class="dnc-select" style="max-width:170px">
-                  <option value="">Semua Kapanewon</option>
-                </select>
-                <select id="m3-filter-kalurahan" class="dnc-select" style="max-width:170px">
-                  <option value="">Semua Kalurahan</option>
-                </select>
-                <select id="m3-filter-skema" class="dnc-select" style="max-width:155px">
-                  <option value="">Semua Skema</option>
-                  <option value="Per Paket">Per Paket</option>
-                  <option value="Per Aktivitas">Per Aktivitas</option>
-                </select>
-              </div>
-              <div class="dnc-toolbar-kanan">
-                <button type="button" id="btn-m3-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
-              </div>
-            </div>
-            <div class="dnc-pembungkus-tabel">
-              <table class="dnc-tabel" id="tabel-m3">
-                <thead>
-                  <tr>
-                    <th>Kode Alokasi</th>
-                    <th>Kalurahan</th>
-                    <th>Tahun</th>
-                    <th>Skema Pagu</th>
-                    <th class="dnc-teks-kanan">Pagu Paket</th>
-                    <th class="dnc-teks-kanan">Tahap 1</th>
-                    <th class="dnc-teks-kanan">Tahap 2</th>
-                    <th class="dnc-teks-kanan">Total Realisasi</th>
-                    <th>Serapan</th>
-                    <th class="dnc-teks-kanan dnc-khusus-admin dnc-disembunyikan">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-m3"></tbody>
-              </table>
-            </div>
-            <div id="paginasi-m3" class="dnc-paginasi"></div>
-          </article>
-        </section>
-
-        <!-- SECTION DNC-M4: Rincian Aktivitas Sarpras -->
-        <section id="section-DNC-M4" class="dnc-section" aria-label="Rincian Aktivitas Sarpras">
-          <div class="dnc-header-halaman">
-            <div>
-              <h2 class="dnc-judul-halaman">Rincian Aktivitas Sarpras</h2>
-              <p class="dnc-subjudul-halaman">Daftar kegiatan pembangunan dan pengadaan sarpras, impor Excel evaluasi, dan ekspor laporan</p>
+              <h2 class="dnc-judul-halaman">Aktivitas Kegiatan</h2>
+              <p class="dnc-subjudul-halaman">Rincian kegiatan pembangunan dan pengadaan sarpras yang dikelompokkan per kalurahan dan tahun anggaran</p>
             </div>
             <div class="dnc-header-aksi">
               <button type="button" id="btn-m4-impor" class="dnc-tombol dnc-tombol-aksen dnc-tombol-kecil dnc-khusus-admin dnc-disembunyikan">
@@ -600,25 +560,16 @@
                 <button type="button" id="btn-m4-reset" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil">Reset</button>
               </div>
             </div>
-            <div class="dnc-pembungkus-tabel">
-              <table class="dnc-tabel" id="tabel-m4">
-                <thead>
-                  <tr>
-                    <th>Kalurahan</th>
-                    <th>Tahun</th>
-                    <th>Nama Aktivitas</th>
-                    <th class="dnc-teks-kanan">Pagu Aktivitas</th>
-                    <th class="dnc-teks-kanan">Tahap 1</th>
-                    <th class="dnc-teks-kanan">Tahap 2</th>
-                    <th class="dnc-teks-kanan">Total Realisasi</th>
-                    <th>Status Tinjauan</th>
-                    <th class="dnc-teks-kanan dnc-khusus-admin dnc-disembunyikan">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-m4"></tbody>
-              </table>
+            <div id="m4-ringkasan-bar" class="dnc-m4-ringkasan-bar">
+              <div id="m4-ringkasan-info" class="dnc-m4-ringkasan-info">Memuat ringkasan aktivitas kegiatan...</div>
+              <div class="dnc-m4-ringkasan-aksi">
+                <button type="button" id="btn-m4-toggle-semua" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" data-state="terbuka">
+                  <svg class="dnc-icon dnc-icon-sm"><use href="#icon-chevron-down"></use></svg>
+                  <span>Ciutkan Semua</span>
+                </button>
+              </div>
             </div>
-            <div id="paginasi-m4" class="dnc-paginasi"></div>
+            <div id="m4-grup-container" class="dnc-m4-grup-list"></div>
           </article>
         </section>
 
@@ -680,7 +631,7 @@
           </article>
         </section>
 
-        <footer class="dnc-footer">DigitalNetCare@copyright</footer>
+        <footer class="dnc-footer">PENATA LAYANAN OPERASIONAL BIDANG PENGEMBANGAN DESTINASI</footer>
       </div>
     </main>
 
@@ -693,10 +644,6 @@
       <button type="button" class="dnc-tab-item" data-menu="DNC-M2">
         <svg class="dnc-icon dnc-icon-sm"><use href="#icon-map-pin"></use></svg>
         <span>Desa</span>
-      </button>
-      <button type="button" class="dnc-tab-item" data-menu="DNC-M3">
-        <svg class="dnc-icon dnc-icon-sm"><use href="#icon-layers"></use></svg>
-        <span>Alokasi</span>
       </button>
       <button type="button" class="dnc-tab-item" data-menu="DNC-M4">
         <svg class="dnc-icon dnc-icon-sm"><use href="#icon-list"></use></svg>
@@ -776,6 +723,6 @@
   <!-- Wadah Toast Notifikasi -->
   <div id="dnc-toast-container" class="dnc-toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
 </body>
 </html>

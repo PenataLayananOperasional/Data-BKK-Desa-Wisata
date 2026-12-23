@@ -21,14 +21,14 @@ const COLLECTIONS = {
 };
 
 const FIREBASE_SDK_BASE = 'https://www.gstatic.com/firebasejs/11.0.2';
-const BATAS_AWAL_AKTIVITAS = 100;
+const BATAS_AWAL_AKTIVITAS = 0;
 const UKURAN_HALAMAN = 15;
 
 // ===== BLOK: DNC_PWA =====
 (function inisialisasiPwa() {
   try {
     const startUrl = location.href.split('#')[0];
-    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230D9488'/%3E%3Cstop offset='100%25' stop-color='%23115E59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='40' fill='url(%23g)'/%3E%3Cpath d='M48 126V84l48-30 48 30v42H48zm30 0V96h36v30' fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+    const iconPngUrl = new URL('./favicon.png?v=2', startUrl).href;
     const manifest = {
       name: 'Sistem Monitoring dan Evaluasi BKK Sarpras Desa Wisata',
       short_name: 'BKK Desa Wisata',
@@ -39,7 +39,7 @@ const UKURAN_HALAMAN = 15;
       background_color: '#F0FDFA',
       theme_color: '#0D9488',
       icons: [
-        { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }
+        { src: iconPngUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }
       ]
     };
     const manifestHref = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
@@ -288,7 +288,6 @@ function muatSheetJs() {
 const sudahDimuat = {
   'DNC-M1': false,
   'DNC-M2': false,
-  'DNC-M3': false,
   'DNC-M4': false,
   'DNC-M5': false
 };
@@ -298,11 +297,14 @@ const stateMemori = {
   tabPeringatan: 'belum_selesai',
   desaList: [],
   alokasiList: [],
+  alokasiDimuat: false,
   aktivitasList: [],
   aktivitasLengkapDimuat: false,
   peringatanAktivitasList: [],
   penggunaList: [],
-  halaman: { m2: 1, m3: 1, m4: 1, m5: 1 },
+  halaman: { m2: 1, m5: 1 },
+  perHalamanM2: 15,
+  m4Tertutup: new Set(),
   chartBar: null,
   chartDonut: null
 };
@@ -316,13 +318,9 @@ const META_MENU = {
     judul: 'Data Desa Wisata',
     sub: 'Direktori kalurahan penerima BKK Desa Wisata beserta status dan akumulasi anggaran'
   },
-  'DNC-M3': {
-    judul: 'Alokasi Pagu Tahunan',
-    sub: 'Rekapitulasi paket anggaran per desa wisata dan tahun anggaran'
-  },
   'DNC-M4': {
-    judul: 'Rincian Aktivitas Sarpras',
-    sub: 'Kegiatan pembangunan & pengadaan sarpras, impor Excel evaluasi, dan ekspor laporan'
+    judul: 'Aktivitas Kegiatan',
+    sub: 'Rincian kegiatan pembangunan dan pengadaan sarpras yang dikelompokkan per kalurahan dan tahun anggaran'
   },
   'DNC-M5': {
     judul: 'Manajemen Pengguna Admin',
@@ -875,6 +873,7 @@ async function sinkronDenormalisasiDesa(desaId, kalurahanBaru, kapanewonBaru) {
 
 function tandaiSemuaMenuPerluMuat() {
   Object.keys(sudahDimuat).forEach(k => { sudahDimuat[k] = false; });
+  stateMemori.alokasiDimuat = false;
 }
 
 // ===== BLOK: DNC_AUTH =====
@@ -960,7 +959,6 @@ function perbaruiTampilanRole() {
 
   renderFormInlineM4();
   if (sudahDimuat['DNC-M2']) renderTabelM2();
-  if (sudahDimuat['DNC-M3']) renderTabelM3();
   if (sudahDimuat['DNC-M4']) renderTabelM4();
 }
 
@@ -1105,10 +1103,10 @@ async function pastikanDataDesaDanAlokasi(paksa = false) {
     stateMemori.desaList.sort((a, b) => (Number(a.nomorUrut) || 9999) - (Number(b.nomorUrut) || 9999) || String(a.kalurahan || '').localeCompare(String(b.kalurahan || '')));
     sudahDimuat['DNC-M2'] = true;
   }
-  if (paksa || !sudahDimuat['DNC-M3']) {
+  if (paksa || !stateMemori.alokasiDimuat) {
     stateMemori.alokasiList = await dbList(COLLECTIONS.ALOKASI, { urutField: 'tahunAnggaran', urutArah: 'asc' });
     stateMemori.alokasiList.sort((a, b) => (Number(b.tahunAnggaran) - Number(a.tahunAnggaran)) || String(a.kalurahan || '').localeCompare(String(b.kalurahan || '')));
-    sudahDimuat['DNC-M3'] = true;
+    stateMemori.alokasiDimuat = true;
   }
   sinkronOpsiFilterGlobal();
 }
@@ -1132,10 +1130,6 @@ function sinkronOpsiFilterGlobal() {
 
   isiOpsiSelect('m2-filter-kapanewon', daftarKapanewon, { placeholder: 'Semua Kapanewon' });
   isiOpsiSelect('m2-filter-tahun', daftarTahun, { placeholder: 'Semua Tahun' });
-
-  isiOpsiSelect('m3-filter-tahun', daftarTahun, { placeholder: 'Semua Tahun' });
-  isiOpsiSelect('m3-filter-kapanewon', daftarKapanewon, { placeholder: 'Semua Kapanewon' });
-  isiOpsiSelect('m3-filter-kalurahan', daftarKalurahan, { placeholder: 'Semua Kalurahan' });
 
   isiOpsiSelect('m4-filter-kalurahan', daftarKalurahan, { placeholder: 'Semua Kalurahan' });
   isiOpsiSelect('m4-filter-kapanewon', daftarKapanewon, { placeholder: 'Semua Kapanewon' });
@@ -1501,13 +1495,22 @@ function ambilDesaTerfilterM2() {
   });
 }
 
+function ambilUkuranHalamanM2(totalRows) {
+  const raw = document.getElementById('m2-per-halaman')?.value || String(stateMemori.perHalamanM2 || UKURAN_HALAMAN);
+  if (raw === 'semua') return Math.max(totalRows, 1);
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? n : UKURAN_HALAMAN;
+}
+
 function renderTabelM2() {
   const admin = isAdmin();
   const rows = ambilDesaTerfilterM2();
+  const pageSize = ambilUkuranHalamanM2(rows.length);
   renderTabelDnc({
     tbodyId: 'tbody-m2',
     rows,
     page: stateMemori.halaman.m2,
+    pageSize,
     paginasiId: 'paginasi-m2',
     emptyText: 'Belum ada data desa wisata yang sesuai filter.',
     onPageChange: hal => {
@@ -1747,204 +1750,6 @@ async function hapusDesaWisata(id) {
   tampilkanToast(`Desa wisata ${target.kalurahan} berhasil dihapus.`, 'sukses');
 }
 
-// ===== BLOK: DNC_M3_ALOKASI_TAHUNAN =====
-async function muatMenuM3(paksa = false) {
-  try {
-    await pastikanDataDesaDanAlokasi(paksa);
-    renderTabelM3();
-  } catch (e) {
-    tampilkanToast(e?.message || 'Gagal memuat alokasi pagu tahunan.', 'error');
-  }
-}
-
-function ambilAlokasiTerfilterM3() {
-  const cari = teks(document.getElementById('m3-cari')?.value);
-  const fTahun = document.getElementById('m3-filter-tahun')?.value || '';
-  const fKap = document.getElementById('m3-filter-kapanewon')?.value || '';
-  const fKal = document.getElementById('m3-filter-kalurahan')?.value || '';
-  const fSkema = document.getElementById('m3-filter-skema')?.value || '';
-
-  return stateMemori.alokasiList.filter(a => {
-    if (cari && !`${teks(a.kodeAlokasi)} ${teks(a.kalurahan)} ${teks(a.kapanewon)}`.includes(cari)) return false;
-    if (fTahun && String(a.tahunAnggaran) !== String(fTahun)) return false;
-    if (fKap && bersihkanSpasi(a.kapanewon) !== fKap) return false;
-    if (fKal && bersihkanSpasi(a.kalurahan) !== fKal) return false;
-    if (fSkema && a.skemaPagu !== fSkema) return false;
-    return true;
-  });
-}
-
-function renderTabelM3() {
-  const admin = isAdmin();
-  const rows = ambilAlokasiTerfilterM3();
-  const columns = [
-    { label: 'Kode Alokasi', render: r => `<div class="dnc-tabel-judul-utama dnc-angka">${esc(r.kodeAlokasi)}</div><div class="dnc-tabel-sub">${esc(r.kapanewon)}</div>` },
-    { label: 'Kalurahan', render: r => esc(r.kalurahan) },
-    { label: 'Tahun', className: 'dnc-angka', render: r => esc(r.tahunAnggaran) },
-    { label: 'Skema Pagu', render: r => `<span class="dnc-badge ${r.skemaPagu === 'Per Paket' ? 'dnc-badge-primer' : 'dnc-badge-info'}">${esc(r.skemaPagu)}</span>` },
-    { label: 'Pagu Paket', className: 'dnc-teks-kanan dnc-angka', render: r => formatRupiah(r.paguPaket) },
-    { label: 'Tahap 1', className: 'dnc-teks-kanan dnc-angka', render: r => formatRupiah(r.totalRealisasiTahap1) },
-    { label: 'Tahap 2', className: 'dnc-teks-kanan dnc-angka', render: r => formatRupiah(r.totalRealisasiTahap2) },
-    { label: 'Total Realisasi', className: 'dnc-teks-kanan dnc-angka dnc-tebal', render: r => formatRupiah(r.totalRealisasi) },
-    { label: 'Serapan', render: r => renderProgressMini(r.persentaseSerapan) }
-  ];
-  if (admin) {
-    columns.push({
-      label: 'Aksi',
-      isAksi: true,
-      className: 'dnc-sel-aksi',
-      render: r => `<div class="dnc-grup-aksi">
-        <button type="button" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" data-m3-edit="${esc(r.id)}">Ubah</button>
-        <button type="button" class="dnc-tombol dnc-tombol-bahaya-lunak dnc-tombol-kecil" data-m3-hapus="${esc(r.id)}">Hapus</button>
-      </div>`
-    });
-  }
-
-  renderTabelDnc({
-    tbodyId: 'tbody-m3',
-    rows,
-    columns,
-    page: stateMemori.halaman.m3,
-    paginasiId: 'paginasi-m3',
-    emptyText: 'Belum ada data alokasi pagu tahunan.',
-    onPageChange: hal => {
-      stateMemori.halaman.m3 = hal;
-      renderTabelM3();
-    }
-  });
-
-  document.querySelectorAll('#tbody-m3 button[data-m3-edit]').forEach(btn => {
-    btn.addEventListener('click', () => bukaFormAlokasi(btn.dataset.m3Edit));
-  });
-  document.querySelectorAll('#tbody-m3 button[data-m3-hapus]').forEach(btn => {
-    btn.addEventListener('click', () => hapusAlokasi(btn.dataset.m3Hapus));
-  });
-}
-
-function bukaFormAlokasi(idEdit = null) {
-  if (!isAdmin()) return;
-  if (!stateMemori.desaList.length) {
-    tampilkanToast('Tambahkan data Desa Wisata terlebih dahulu sebelum membuat alokasi.', 'peringatan');
-    return;
-  }
-  const lama = idEdit ? stateMemori.alokasiList.find(a => a.id === idEdit) : null;
-  const opsiDesa = stateMemori.desaList.map(d => ({ value: d.id, label: `${d.kalurahan} (${d.kapanewon})` }));
-
-  bukaModalFormDnc({
-    judul: lama ? `Ubah Alokasi — ${lama.kodeAlokasi}` : 'Tambah Alokasi Pagu Tahunan',
-    teksSimpan: lama ? 'Simpan Perubahan' : 'Simpan',
-    fields: [
-      { name: 'desaWisataId', label: 'Desa Wisata', type: 'select', required: true, value: lama?.desaWisataId || opsiDesa[0]?.value, options: opsiDesa, fullWidth: true },
-      { name: 'tahunAnggaran', label: 'Tahun Anggaran', type: 'number', required: true, value: lama?.tahunAnggaran || new Date().getFullYear(), min: 2000, max: 2100, step: '1' },
-      { name: 'skemaPagu', label: 'Skema Pagu', type: 'select', required: true, value: lama?.skemaPagu || 'Per Paket', options: ['Per Paket', 'Per Aktivitas'] },
-      {
-        name: 'paguPaket',
-        label: 'Pagu Paket (Rp)',
-        type: 'number',
-        step: '0.01',
-        min: 0,
-        value: lama?.paguPaket ?? 0,
-        help: 'Wajib bila Skema Pagu = Per Paket. Otomatis dihitung ulang dari aktivitas bila Per Aktivitas.',
-        fullWidth: true
-      }
-    ],
-    onMount: container => {
-      const selSkema = container.querySelector('[name="skemaPagu"]');
-      const inpPagu = container.querySelector('[name="paguPaket"]');
-      const sinkronSkema = () => {
-        const otomatis = selSkema.value === 'Per Aktivitas';
-        inpPagu.readOnly = otomatis;
-        inpPagu.required = !otomatis;
-      };
-      selSkema.addEventListener('change', sinkronSkema);
-      sinkronSkema();
-    },
-    onSubmit: async val => {
-      const desa = stateMemori.desaList.find(d => d.id === val.desaWisataId);
-      if (!desa) throw new Error('Desa wisata tidak valid.');
-      const tahun = Math.round(Number(val.tahunAnggaran) || 0);
-      if (tahun < 2000 || tahun > 2100) throw new Error('Tahun anggaran harus berada pada rentang 2000–2100.');
-      const kodeAlokasi = buatKodeAlokasi(desa.kalurahan, tahun);
-
-      const duplikat = stateMemori.alokasiList.find(a => a.id !== idEdit && a.kodeAlokasi === kodeAlokasi);
-      if (duplikat) throw new Error(`Alokasi ${kodeAlokasi} sudah terdaftar.`);
-
-      if (val.skemaPagu === 'Per Paket' && (val.paguPaket === null || val.paguPaket < 0)) {
-        throw new Error('Pagu Paket wajib diisi untuk skema Per Paket.');
-      }
-
-      const payload = {
-        desaWisataId: desa.id,
-        kodeAlokasi,
-        kalurahan: desa.kalurahan,
-        kapanewon: desa.kapanewon,
-        tahunAnggaran: tahun,
-        skemaPagu: val.skemaPagu,
-        paguPaket: val.skemaPagu === 'Per Paket' ? bulat2(val.paguPaket || 0) : bulat2(lama?.paguPaket || 0)
-      };
-
-      if (lama) {
-        await dbUpdate(COLLECTIONS.ALOKASI, lama.id, payload);
-        if (lama.desaWisataId !== desa.id || lama.tahunAnggaran !== tahun) {
-          const aktTerkait = await dbList(COLLECTIONS.AKTIVITAS, { fieldFilter: 'alokasiId', valFilter: lama.id });
-          for (const ak of aktTerkait) {
-            await dbUpdate(COLLECTIONS.AKTIVITAS, ak.id, {
-              desaWisataId: desa.id,
-              kalurahan: desa.kalurahan,
-              kapanewon: desa.kapanewon,
-              tahunAnggaran: tahun
-            });
-          }
-          await sinkronAgregasiDesa(lama.desaWisataId);
-        }
-        await sinkronAgregasiAlokasi(lama.id);
-        tampilkanToast(`Alokasi ${kodeAlokasi} berhasil diperbarui.`, 'sukses');
-      } else {
-        await dbCreate(COLLECTIONS.ALOKASI, {
-          ...payload,
-          totalRealisasiTahap1: 0,
-          totalRealisasiTahap2: 0,
-          totalRealisasi: 0,
-          persentaseSerapan: 0
-        });
-        await sinkronAgregasiDesa(desa.id);
-        tampilkanToast(`Alokasi ${kodeAlokasi} berhasil ditambahkan.`, 'sukses');
-      }
-
-      tandaiSemuaMenuPerluMuat();
-      await muatMenuM3(true);
-      tutupModalFormDnc();
-    }
-  });
-}
-
-async function hapusAlokasi(id) {
-  if (!isAdmin()) return;
-  const target = stateMemori.alokasiList.find(a => a.id === id);
-  if (!target) return;
-
-  // Validasi [Relasi -> alokasiTahunan.id]
-  const aktTerkait = await dbList(COLLECTIONS.AKTIVITAS, { fieldFilter: 'alokasiId', valFilter: id });
-  if (aktTerkait.length > 0) {
-    tampilkanToast(`Tidak dapat menghapus ${target.kodeAlokasi}: masih terdapat ${aktTerkait.length} aktivitas sarpras terkait.`, 'peringatan');
-    return;
-  }
-
-  const konf = await bukaKonfirmasi({
-    judul: 'Hapus Alokasi Pagu Tahunan',
-    pesan: `Hapus alokasi "${target.kodeAlokasi}" (${formatRupiah(target.paguPaket)})?`,
-    teksYa: 'Hapus Alokasi',
-    jenis: 'bahaya'
-  });
-  if (!konf) return;
-
-  await dbDelete(COLLECTIONS.ALOKASI, id);
-  await sinkronAgregasiDesa(target.desaWisataId);
-  tandaiSemuaMenuPerluMuat();
-  await muatMenuM3(true);
-  tampilkanToast(`Alokasi ${target.kodeAlokasi} berhasil dihapus.`, 'sukses');
-}
-
 // ===== BLOK: DNC_M4_AKTIVITAS_SARPRAS =====
 function buatFieldsAktivitas(lama = null) {
   const opsiAlokasi = stateMemori.alokasiList.map(a => ({
@@ -2119,23 +1924,22 @@ function renderFormInlineM4() {
   });
 }
 
-async function muatMenuM4(paksa = false, muatSemua = false) {
+async function muatMenuM4(paksa = false, muatSemua = true) {
   try {
     await pastikanDataDesaDanAlokasi(paksa);
     if (paksa || !sudahDimuat['DNC-M4'] || (muatSemua && !stateMemori.aktivitasLengkapDimuat)) {
-      const batas = (IS_PREVIEW || muatSemua) ? 0 : BATAS_AWAL_AKTIVITAS;
       stateMemori.aktivitasList = await dbList(COLLECTIONS.AKTIVITAS, {
         urutField: 'dibuat',
         urutArah: 'desc',
-        maxLimit: batas
+        maxLimit: 0
       });
-      stateMemori.aktivitasLengkapDimuat = IS_PREVIEW || muatSemua || stateMemori.aktivitasList.length < BATAS_AWAL_AKTIVITAS;
+      stateMemori.aktivitasLengkapDimuat = true;
       sudahDimuat['DNC-M4'] = true;
     }
     renderFormInlineM4();
     renderTabelM4();
   } catch (e) {
-    tampilkanToast(e?.message || 'Gagal memuat rincian aktivitas sarpras.', 'error');
+    tampilkanToast(e?.message || 'Gagal memuat aktivitas kegiatan.', 'error');
   }
 }
 
@@ -2159,69 +1963,303 @@ function ambilAktivitasTerfilterM4() {
   });
 }
 
+function hitungPaguBlokTahunM4(items, alokasiById, alokasiByKey) {
+  const paketIdsDipakai = new Set();
+  let paguPaketSum = 0;
+  let paguAktSum = 0;
+  let adaPaket = false;
+  let adaPerAktivitas = false;
+
+  for (const r of items) {
+    const al = alokasiById.get(r.alokasiId) || alokasiByKey.get(`${teks(r.kalurahan)}|${Number(r.tahunAnggaran) || 0}`);
+    if (al && al.skemaPagu === 'Per Paket') {
+      adaPaket = true;
+      if (!paketIdsDipakai.has(al.id)) {
+        paketIdsDipakai.add(al.id);
+        paguPaketSum = bulat2(paguPaketSum + (Number(al.paguPaket) || 0));
+      }
+    } else {
+      adaPerAktivitas = true;
+      paguAktSum = bulat2(paguAktSum + (Number(r.paguAktivitas) || 0));
+    }
+  }
+
+  return {
+    pagu: bulat2(paguPaketSum + paguAktSum),
+    isPaket: adaPaket && !adaPerAktivitas
+  };
+}
+
+function sinkronTombolToggleSemuaM4() {
+  const btn = document.getElementById('btn-m4-toggle-semua');
+  const wadah = document.getElementById('m4-grup-container');
+  if (!btn || !wadah) return;
+
+  const cards = [...wadah.querySelectorAll('.dnc-kalurahan-card')];
+  if (!cards.length) {
+    btn.disabled = true;
+    btn.dataset.state = 'terbuka';
+    const sp = btn.querySelector('span');
+    if (sp) sp.textContent = 'Ciutkan Semua';
+    return;
+  }
+
+  btn.disabled = false;
+  const semuaTertutup = cards.every(c => c.classList.contains('tertutup'));
+  btn.dataset.state = semuaTertutup ? 'tertutup' : 'terbuka';
+  const sp = btn.querySelector('span');
+  if (sp) sp.textContent = semuaTertutup ? 'Bentangkan Semua' : 'Ciutkan Semua';
+}
+
+function toggleSemuaGrupM4() {
+  const btn = document.getElementById('btn-m4-toggle-semua');
+  const wadah = document.getElementById('m4-grup-container');
+  if (!btn || !wadah) return;
+
+  const cards = [...wadah.querySelectorAll('.dnc-kalurahan-card')];
+  if (!cards.length) return;
+
+  const akanTutup = btn.dataset.state !== 'tertutup';
+  cards.forEach(card => {
+    const key = card.dataset.kalCard || '';
+    card.classList.toggle('tertutup', akanTutup);
+    const hdr = card.querySelector('.dnc-kalurahan-header');
+    if (hdr) hdr.setAttribute('aria-expanded', akanTutup ? 'false' : 'true');
+    if (key) {
+      if (akanTutup) stateMemori.m4Tertutup.add(key);
+      else stateMemori.m4Tertutup.delete(key);
+    }
+  });
+  sinkronTombolToggleSemuaM4();
+}
+
 function renderTabelM4() {
+  const wadah = document.getElementById('m4-grup-container');
+  const info = document.getElementById('m4-ringkasan-info');
+  if (!wadah) return;
+
   const admin = isAdmin();
   const rows = ambilAktivitasTerfilterM4();
-  const columns = [
-    { label: 'Kalurahan', render: r => `<div class="dnc-tabel-judul-utama">${esc(r.kalurahan)}</div><div class="dnc-tabel-sub">${esc(r.kapanewon)}</div>` },
-    { label: 'Tahun', className: 'dnc-angka', render: r => esc(r.tahunAnggaran) },
-    {
-      label: 'Nama Aktivitas',
-      render: r => `<div class="dnc-tabel-judul-utama">${esc(r.namaAktivitas)}</div>${r.catatanLapangan ? `<div class="dnc-tabel-sub">${esc(r.catatanLapangan)}</div>` : ''}`
-    },
-    { label: 'Pagu Aktivitas', className: 'dnc-teks-kanan dnc-angka', render: r => r.paguAktivitas ? formatRupiah(r.paguAktivitas) : '-' },
-    { label: 'Tahap 1', className: 'dnc-teks-kanan dnc-angka', render: r => formatRupiah(r.realisasiTahap1) },
-    { label: 'Tahap 2', className: 'dnc-teks-kanan dnc-angka', render: r => formatRupiah(r.realisasiTahap2) },
-    {
-      label: 'Total Realisasi',
-      className: 'dnc-teks-kanan dnc-angka dnc-tebal',
-      render: r => `${formatRupiah(r.totalRealisasi)}${r.modeRealisasi === 'Input Total Langsung' ? '<div class="dnc-tabel-sub">Input Total</div>' : ''}`
-    },
-    { label: 'Status Tinjauan', render: r => badgeStatusTinjauan(r.statusTinjauan) }
+
+  if (!rows.length) {
+    if (info) {
+      info.innerHTML = 'Menampilkan <strong>0</strong> kalurahan dan <strong>0</strong> aktivitas';
+    }
+    wadah.innerHTML = '<div class="dnc-m4-kosong">Belum ada data aktivitas kegiatan yang sesuai filter.</div>';
+    sinkronTombolToggleSemuaM4();
+    return;
+  }
+
+  const desaById = new Map();
+  const desaByKal = new Map();
+  for (const d of stateMemori.desaList) {
+    desaById.set(d.id, d);
+    desaByKal.set(teks(d.kalurahan), d);
+  }
+
+  const alokasiById = new Map();
+  const alokasiByKey = new Map();
+  for (const al of stateMemori.alokasiList) {
+    alokasiById.set(al.id, al);
+    alokasiByKey.set(`${teks(al.kalurahan)}|${Number(al.tahunAnggaran) || 0}`, al);
+  }
+
+  const grupMap = new Map();
+  for (const r of rows) {
+    const desa = desaById.get(r.desaWisataId) || desaByKal.get(teks(r.kalurahan));
+    const kalurahan = bersihkanSpasi(desa?.kalurahan || r.kalurahan) || 'Tanpa Kalurahan';
+    const kapanewon = bersihkanSpasi(desa?.kapanewon || r.kapanewon) || '-';
+    const key = String(desa?.id || `${teks(kalurahan)}|${teks(kapanewon)}`);
+    if (!grupMap.has(key)) {
+      grupMap.set(key, {
+        key,
+        nomorUrut: Number(desa?.nomorUrut) || 9999,
+        kalurahan,
+        kapanewon,
+        tahunMap: new Map(),
+        totalAktivitas: 0,
+        totalPagu: 0,
+        totalRealisasi: 0,
+        jmlBelumTercatat: 0
+      });
+    }
+    const grup = grupMap.get(key);
+    const tahun = Number(r.tahunAnggaran) || 0;
+    if (!grup.tahunMap.has(tahun)) {
+      grup.tahunMap.set(tahun, []);
+    }
+    grup.tahunMap.get(tahun).push(r);
+    grup.totalAktivitas++;
+    grup.totalRealisasi = bulat2(grup.totalRealisasi + (Number(r.totalRealisasi) || 0));
+    if (r.statusTinjauan === 'Realisasi Belum Tercatat') {
+      grup.jmlBelumTercatat++;
+    }
+  }
+
+  const grupList = [...grupMap.values()].sort(
+    (a, b) => (a.nomorUrut - b.nomorUrut) || a.kalurahan.localeCompare(b.kalurahan, 'id')
+  );
+
+  let grandPagu = 0;
+  let grandReal = 0;
+  let grandBelum = 0;
+
+  for (const grup of grupList) {
+    const tahunList = [...grup.tahunMap.entries()]
+      .sort((a, b) => b[0] - a[0])
+      .map(([tahun, items]) => {
+        const infoPagu = hitungPaguBlokTahunM4(items, alokasiById, alokasiByKey);
+        const realisasi = bulat2(items.reduce((s, x) => s + (Number(x.totalRealisasi) || 0), 0));
+        return {
+          tahun,
+          items,
+          pagu: infoPagu.pagu,
+          isPaket: infoPagu.isPaket,
+          realisasi,
+          serapan: infoPagu.pagu > 0 ? bulat2((realisasi / infoPagu.pagu) * 100) : 0
+        };
+      });
+    grup.tahunList = tahunList;
+    grup.totalPagu = bulat2(tahunList.reduce((s, th) => s + th.pagu, 0));
+    grandPagu = bulat2(grandPagu + grup.totalPagu);
+    grandReal = bulat2(grandReal + grup.totalRealisasi);
+    grandBelum += grup.jmlBelumTercatat;
+  }
+
+  if (info) {
+    const badgeBelum = grandBelum > 0
+      ? ` <span class="dnc-badge dnc-badge-bahaya">${grandBelum} belum tercatat</span>`
+      : '';
+    info.innerHTML = `Menampilkan <strong>${grupList.length}</strong> kalurahan, <strong>${rows.length}</strong> aktivitas &bull; Total Pagu: <strong class="dnc-angka">${esc(formatRupiah(grandPagu))}</strong> &bull; Realisasi: <strong class="dnc-angka">${esc(formatRupiah(grandReal))}</strong>${badgeBelum}`;
+  }
+
+  const theadCols = [
+    '<th>Aktivitas</th>',
+    '<th class="dnc-teks-kanan">Pagu Aktivitas</th>',
+    '<th class="dnc-teks-kanan">Tahap 1</th>',
+    '<th class="dnc-teks-kanan">Tahap 2</th>',
+    '<th class="dnc-teks-kanan">Total Realisasi</th>',
+    '<th>Status Tinjauan</th>'
   ];
   if (admin) {
-    columns.push({
-      label: 'Aksi',
-      isAksi: true,
-      className: 'dnc-sel-aksi',
-      render: r => `<div class="dnc-grup-aksi">
-        <button type="button" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" data-m4-edit="${esc(r.id)}">Ubah</button>
-        <button type="button" class="dnc-tombol dnc-tombol-bahaya-lunak dnc-tombol-kecil" data-m4-hapus="${esc(r.id)}">Hapus</button>
-      </div>`
-    });
+    theadCols.push('<th class="dnc-teks-kanan">Aksi</th>');
   }
+  const theadHtml = theadCols.join('');
 
-  renderTabelDnc({
-    tbodyId: 'tbody-m4',
-    rows,
-    columns,
-    page: stateMemori.halaman.m4,
-    paginasiId: 'paginasi-m4',
-    emptyText: 'Belum ada data aktivitas sarpras.',
-    onPageChange: hal => {
-      stateMemori.halaman.m4 = hal;
-      renderTabelM4();
-    }
+  wadah.innerHTML = grupList.map(grup => {
+    const isTertutup = stateMemori.m4Tertutup.has(grup.key);
+    const serapanGrup = grup.totalPagu > 0 ? bulat2((grup.totalRealisasi / grup.totalPagu) * 100) : 0;
+    const chipsTahun = grup.tahunList
+      .map(th => `<span class="dnc-tahun-chip">${esc(th.tahun || '-')}</span>`)
+      .join('');
+    const badgeBelumGrup = grup.jmlBelumTercatat > 0
+      ? `<span class="dnc-badge dnc-badge-bahaya">${grup.jmlBelumTercatat} belum tercatat</span>`
+      : '';
+
+    const blokTahunHtml = grup.tahunList.map(th => {
+      const barisHtml = th.items.map(r => {
+        const subCatatan = r.catatanLapangan ? `<div class="dnc-tabel-sub">${esc(r.catatanLapangan)}</div>` : '';
+        const subTotal = r.modeRealisasi === 'Input Total Langsung' ? '<div class="dnc-tabel-sub">Input Total</div>' : '';
+        const tdAksi = admin
+          ? `<td class="dnc-sel-aksi"><div class="dnc-grup-aksi">
+              <button type="button" class="dnc-tombol dnc-tombol-sekunder dnc-tombol-kecil" data-m4-edit="${esc(r.id)}">Ubah</button>
+              <button type="button" class="dnc-tombol dnc-tombol-bahaya-lunak dnc-tombol-kecil" data-m4-hapus="${esc(r.id)}">Hapus</button>
+            </div></td>`
+          : '';
+        return `<tr>
+          <td data-label="Aktivitas"><div class="dnc-tabel-judul-utama">${esc(r.namaAktivitas)}</div>${subCatatan}</td>
+          <td class="dnc-teks-kanan dnc-angka" data-label="Pagu Aktivitas">${r.paguAktivitas ? formatRupiah(r.paguAktivitas) : '-'}</td>
+          <td class="dnc-teks-kanan dnc-angka" data-label="Tahap 1">${formatRupiah(r.realisasiTahap1)}</td>
+          <td class="dnc-teks-kanan dnc-angka" data-label="Tahap 2">${formatRupiah(r.realisasiTahap2)}</td>
+          <td class="dnc-teks-kanan dnc-angka dnc-tebal" data-label="Total Realisasi">${formatRupiah(r.totalRealisasi)}${subTotal}</td>
+          <td data-label="Status Tinjauan">${badgeStatusTinjauan(r.statusTinjauan)}</td>
+          ${tdAksi}
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="dnc-tahun-blok">
+          <div class="dnc-tahun-header">
+            <div class="dnc-tahun-judul">
+              <span>Tahun Anggaran ${esc(th.tahun || '-')}</span>
+              <span class="dnc-badge dnc-badge-primer">${th.items.length} aktivitas</span>
+              ${th.isPaket ? '<span class="dnc-badge dnc-badge-info">Pagu Per Paket</span>' : ''}
+            </div>
+            <div class="dnc-tahun-rekap">
+              <span>Pagu: <strong class="dnc-angka">${esc(formatRupiah(th.pagu))}</strong></span>
+              <span>Realisasi: <strong class="dnc-angka">${esc(formatRupiah(th.realisasi))}</strong></span>
+              <span>Serapan: <strong class="dnc-angka">${esc(formatPersen(th.serapan))}</strong></span>
+            </div>
+          </div>
+          <div class="dnc-pembungkus-tabel">
+            <table class="dnc-tabel dnc-tabel-ringkas">
+              <thead><tr>${theadHtml}</tr></thead>
+              <tbody>${barisHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <article class="dnc-kalurahan-card${isTertutup ? ' tertutup' : ''}" data-kal-card="${esc(grup.key)}">
+        <button type="button" class="dnc-kalurahan-header" data-kal-toggle="${esc(grup.key)}" aria-expanded="${isTertutup ? 'false' : 'true'}">
+          <div class="dnc-kalurahan-identitas">
+            <div class="dnc-kalurahan-judul-row">
+              <span class="dnc-kalurahan-nama">${esc(grup.kalurahan)}</span>
+              <span class="dnc-badge dnc-badge-netral">${esc(grup.kapanewon)}</span>
+              ${badgeBelumGrup}
+            </div>
+            <div class="dnc-kalurahan-sub">
+              <span>${grup.totalAktivitas} aktivitas</span>
+              <span>&bull;</span>
+              <span class="dnc-kalurahan-tahun-list">${chipsTahun}</span>
+            </div>
+          </div>
+          <div class="dnc-kalurahan-meta">
+            <div class="dnc-kalurahan-stat">
+              <span class="dnc-kalurahan-stat-label">Total Pagu</span>
+              <span class="dnc-kalurahan-stat-nilai">${esc(formatRupiah(grup.totalPagu))}</span>
+            </div>
+            <div class="dnc-kalurahan-stat">
+              <span class="dnc-kalurahan-stat-label">Realisasi</span>
+              <span class="dnc-kalurahan-stat-nilai">${esc(formatRupiah(grup.totalRealisasi))}</span>
+            </div>
+            <div class="dnc-kalurahan-stat">
+              <span class="dnc-kalurahan-stat-label">Serapan</span>
+              <span class="dnc-kalurahan-stat-nilai">${esc(formatPersen(serapanGrup))}</span>
+            </div>
+            <span class="dnc-kalurahan-chevron" aria-hidden="true">
+              <svg class="dnc-icon dnc-icon-sm"><use href="#icon-chevron-down"></use></svg>
+            </span>
+          </div>
+        </button>
+        <div class="dnc-kalurahan-body">${blokTahunHtml}</div>
+      </article>`;
+  }).join('');
+
+  wadah.querySelectorAll('button[data-kal-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.dnc-kalurahan-card');
+      const key = btn.dataset.kalToggle || '';
+      if (!card) return;
+      const jadiTertutup = card.classList.toggle('tertutup');
+      btn.setAttribute('aria-expanded', jadiTertutup ? 'false' : 'true');
+      if (key) {
+        if (jadiTertutup) stateMemori.m4Tertutup.add(key);
+        else stateMemori.m4Tertutup.delete(key);
+      }
+      sinkronTombolToggleSemuaM4();
+    });
   });
 
-  if (!stateMemori.aktivitasLengkapDimuat) {
-    const elPag = document.getElementById('paginasi-m4');
-    if (elPag) {
-      const btnSemua = document.createElement('button');
-      btnSemua.type = 'button';
-      btnSemua.className = 'dnc-tombol dnc-tombol-aksen dnc-tombol-kecil';
-      btnSemua.textContent = 'Muat Semua Aktivitas';
-      btnSemua.addEventListener('click', () => denganLoading(btnSemua, 'Memuat...', () => muatMenuM4(true, true)));
-      elPag.querySelector('.dnc-paginasi-tombol')?.appendChild(btnSemua);
-    }
-  }
-
-  document.querySelectorAll('#tbody-m4 button[data-m4-edit]').forEach(btn => {
+  wadah.querySelectorAll('button[data-m4-edit]').forEach(btn => {
     btn.addEventListener('click', () => bukaFormAktivitasModal(btn.dataset.m4Edit));
   });
-  document.querySelectorAll('#tbody-m4 button[data-m4-hapus]').forEach(btn => {
+  wadah.querySelectorAll('button[data-m4-hapus]').forEach(btn => {
     btn.addEventListener('click', () => hapusAktivitas(btn.dataset.m4Hapus));
   });
+
+  sinkronTombolToggleSemuaM4();
 }
 
 function bukaFormAktivitasModal(idEdit = null) {
@@ -2979,9 +3017,32 @@ async function pindahMenu(kodeMenu) {
 
   if (kodeMenu === 'DNC-M1') await muatMenuM1(false);
   else if (kodeMenu === 'DNC-M2') await muatMenuM2(false);
-  else if (kodeMenu === 'DNC-M3') await muatMenuM3(false);
   else if (kodeMenu === 'DNC-M4') await muatMenuM4(false);
   else if (kodeMenu === 'DNC-M5') await muatMenuM5(false);
+}
+
+function toggleSidebarDesktop() {
+  const shell = document.getElementById('dnc-app-shell');
+  if (!shell) return;
+  const tersembunyi = shell.classList.toggle('dnc-sidebar-hidden');
+  const expanded = tersembunyi ? 'false' : 'true';
+  const lbl = tersembunyi ? 'Tampilkan menu samping' : 'Sembunyikan menu samping';
+  const btnCollapse = document.getElementById('btn-sidebar-collapse');
+  const btnToggle = document.getElementById('btn-toggle-sidebar');
+  if (btnCollapse) {
+    btnCollapse.setAttribute('aria-expanded', expanded);
+    btnCollapse.setAttribute('title', lbl);
+    btnCollapse.setAttribute('aria-label', lbl);
+  }
+  if (btnToggle) {
+    btnToggle.setAttribute('aria-expanded', expanded);
+    btnToggle.setAttribute('title', lbl);
+    btnToggle.setAttribute('aria-label', lbl);
+  }
+  setTimeout(() => {
+    stateMemori.chartBar?.resize();
+    stateMemori.chartDonut?.resize();
+  }, 260);
 }
 
 function bukaSheetLainnya() {
@@ -3035,6 +3096,8 @@ function ikatEventUtama() {
   });
 
   // Navigasi Desktop & Mobile
+  document.getElementById('btn-sidebar-collapse')?.addEventListener('click', toggleSidebarDesktop);
+  document.getElementById('btn-toggle-sidebar')?.addEventListener('click', toggleSidebarDesktop);
   document.querySelectorAll('#dnc-nav-desktop .dnc-nav-item, #dnc-tabbar-hp .dnc-tab-item[data-menu]').forEach(btn => {
     btn.addEventListener('click', () => pindahMenu(btn.dataset.menu));
   });
@@ -3103,51 +3166,41 @@ function ikatEventUtama() {
   ['m2-filter-kapanewon', 'm2-filter-jenis', 'm2-filter-tahun', 'm2-filter-status'].forEach(id => {
     document.getElementById(id)?.addEventListener('change', () => { stateMemori.halaman.m2 = 1; renderTabelM2(); });
   });
+  document.getElementById('m2-per-halaman')?.addEventListener('change', function () {
+    stateMemori.perHalamanM2 = this.value === 'semua' ? 'semua' : (Number(this.value) || UKURAN_HALAMAN);
+    stateMemori.halaman.m2 = 1;
+    renderTabelM2();
+  });
   document.getElementById('btn-m2-reset')?.addEventListener('click', () => {
     ['m2-cari', 'm2-filter-kapanewon', 'm2-filter-jenis', 'm2-filter-tahun', 'm2-filter-status'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
+    const selPer = document.getElementById('m2-per-halaman');
+    if (selPer) selPer.value = String(UKURAN_HALAMAN);
+    stateMemori.perHalamanM2 = UKURAN_HALAMAN;
     stateMemori.halaman.m2 = 1;
     renderTabelM2();
   });
 
-  // Event DNC-M3 Alokasi Pagu Tahunan
-  document.getElementById('btn-m3-tambah')?.addEventListener('click', () => bukaFormAlokasi(null));
-  document.getElementById('btn-m3-reload')?.addEventListener('click', function () {
-    denganLoading(this, 'Memuat...', () => muatMenuM3(true));
-  });
-  document.getElementById('m3-cari')?.addEventListener('input', debounce(() => { stateMemori.halaman.m3 = 1; renderTabelM3(); }, 250));
-  ['m3-filter-tahun', 'm3-filter-kapanewon', 'm3-filter-kalurahan', 'm3-filter-skema'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', () => { stateMemori.halaman.m3 = 1; renderTabelM3(); });
-  });
-  document.getElementById('btn-m3-reset')?.addEventListener('click', () => {
-    ['m3-cari', 'm3-filter-tahun', 'm3-filter-kapanewon', 'm3-filter-kalurahan', 'm3-filter-skema'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
-    });
-    stateMemori.halaman.m3 = 1;
-    renderTabelM3();
-  });
-
-  // Event DNC-M4 Rincian Aktivitas Sarpras
+  // Event DNC-M4 Aktivitas Kegiatan
   document.getElementById('btn-m4-tambah')?.addEventListener('click', () => bukaFormAktivitasModal(null));
   document.getElementById('btn-m4-impor')?.addEventListener('click', bukaModalImporExcel);
   document.getElementById('btn-m4-ekspor-csv')?.addEventListener('click', eksporCsvM4);
   document.getElementById('btn-m4-ekspor-xlsx')?.addEventListener('click', function () { eksporXlsxM4(this); });
   document.getElementById('btn-m4-reload')?.addEventListener('click', function () {
-    denganLoading(this, 'Memuat...', () => muatMenuM4(true, stateMemori.aktivitasLengkapDimuat));
+    denganLoading(this, 'Memuat...', () => muatMenuM4(true, true));
   });
-  document.getElementById('m4-cari')?.addEventListener('input', debounce(() => { stateMemori.halaman.m4 = 1; renderTabelM4(); }, 250));
+  document.getElementById('btn-m4-toggle-semua')?.addEventListener('click', toggleSemuaGrupM4);
+  document.getElementById('m4-cari')?.addEventListener('input', debounce(() => { renderTabelM4(); }, 250));
   ['m4-filter-kalurahan', 'm4-filter-kapanewon', 'm4-filter-tahun', 'm4-filter-tinjauan', 'm4-filter-catatan'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', () => { stateMemori.halaman.m4 = 1; renderTabelM4(); });
+    document.getElementById(id)?.addEventListener('change', () => { renderTabelM4(); });
   });
   document.getElementById('btn-m4-reset')?.addEventListener('click', () => {
     ['m4-cari', 'm4-filter-kalurahan', 'm4-filter-kapanewon', 'm4-filter-tahun', 'm4-filter-tinjauan', 'm4-filter-catatan'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
-    stateMemori.halaman.m4 = 1;
     renderTabelM4();
   });
 
