@@ -5,12 +5,12 @@ const IS_PREVIEW = true; // Ubah menjadi false SAAT DEPLOY PRODUKSI agar terhubu
 
 // PASTE FIREBASE CONFIG ANDA DI SINI
 const firebaseConfig = {
-  apiKey: "API_KEY_ANDA",
-  authDomain: "PROJECT_ID.firebaseapp.com",
-  projectId: "PROJECT_ID",
-  storageBucket: "PROJECT_ID.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID"
+  apiKey: "AIzaSyB-7HjRFRj9GVSKA-cKFr1IklxWk50lyw4",
+  authDomain: "data-bkk-desa-wisata.firebaseapp.com",
+  projectId: "data-bkk-desa-wisata",
+  storageBucket: "data-bkk-desa-wisata.firebasestorage.app",
+  messagingSenderId: "744203695708",
+  appId: "1:744203695708:web:c8859882b2fb3eed941899",
 };
 
 const COLLECTIONS = {
